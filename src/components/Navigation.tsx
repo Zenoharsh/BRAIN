@@ -5,11 +5,12 @@ import { motion, useScroll, useMotionValueEvent, AnimatePresence } from 'framer-
 import Link from 'next/link';
 import { useTheme } from 'next-themes';
 import { usePathname } from 'next/navigation';
+import { mailto } from '@/lib/contact';
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const { scrollY } = useScroll();
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
@@ -25,6 +26,22 @@ export default function Navigation() {
   useEffect(() => {
     setIsMobileMenuOpen(false);
   }, [pathname]);
+
+  // Keep the page still behind the open mobile menu
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const root = document.documentElement;
+    const desktop = window.matchMedia('(min-width: 768px)');
+    const closeOnDesktop = () => {
+      if (desktop.matches) setIsMobileMenuOpen(false);
+    };
+    root.style.overflow = 'hidden';
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => {
+      root.style.overflow = '';
+      desktop.removeEventListener('change', closeOnDesktop);
+    };
+  }, [isMobileMenuOpen]);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     if (latest > 50 && !isScrolled) {
@@ -51,11 +68,14 @@ export default function Navigation() {
     : "text-primary transition-colors";
 
   const partnerBtn = isTransparentHero
-    ? "bg-white text-primary hover:bg-white/90 shadow-lg"
+    ? "bg-white text-[#0059bb] hover:bg-white/90 shadow-lg"
     : "glass-btn";
 
   return (
-    <div className="fixed top-0 left-0 w-full z-[9999] pointer-events-none flex justify-center">
+    <div
+      className="fixed top-0 left-0 w-full z-[9999] pointer-events-none flex justify-center"
+      data-lenis-prevent={isMobileMenuOpen ? '' : undefined}
+    >
       <motion.nav
         initial={{ y: -100 }}
         animate={{ 
@@ -94,6 +114,7 @@ export default function Navigation() {
             <li><Link className={`font-body-md transition-colors duration-200 ${textColor}`} href="/">Home</Link></li>
             <li><Link className={`font-body-md transition-colors duration-200 ${textColor}`} href="/research">Research</Link></li>
             <li><Link className={`font-body-md transition-colors duration-200 ${textColor}`} href="/grassroots">Grassroots</Link></li>
+            <li><a className={`font-body-md transition-colors duration-200 ${textColor}`} href="/yearbook-2026">Year Book</a></li>
             <li><Link className={`font-body-md transition-colors duration-200 ${textColor}`} href="/about">About Us</Link></li>
           </ul>
 
@@ -102,16 +123,16 @@ export default function Navigation() {
               <motion.button 
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
-                onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
                 className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
                 aria-label="Toggle Dark Mode"
               >
                 <span className={`material-symbols-outlined text-[20px] transition-colors ${iconColor}`}>
-                  {theme === 'dark' ? 'light_mode' : 'dark_mode'}
+                  {resolvedTheme === 'dark' ? 'light_mode' : 'dark_mode'}
                 </span>
               </motion.button>
             )}
-            <button className={`py-2 px-5 text-sm hidden md:block rounded-full font-bold transition-all ${partnerBtn}`}>Partner</button>
+            <a href={mailto('Partnership enquiry')} className={`py-2 px-5 text-sm hidden md:block rounded-full font-bold transition-all ${partnerBtn}`}>Partner</a>
             
             {/* Mobile Hamburger Button */}
             <button 
@@ -145,9 +166,10 @@ export default function Navigation() {
               <Link href="/" className="font-heading text-2xl font-bold text-on-surface dark:text-white" onClick={() => setIsMobileMenuOpen(false)}>Home</Link>
               <Link href="/research" className="font-heading text-2xl font-bold text-on-surface dark:text-white" onClick={() => setIsMobileMenuOpen(false)}>Research</Link>
               <Link href="/grassroots" className="font-heading text-2xl font-bold text-on-surface dark:text-white" onClick={() => setIsMobileMenuOpen(false)}>Grassroots</Link>
+              <a href="/yearbook-2026" className="font-heading text-2xl font-bold text-on-surface dark:text-white">Year Book</a>
               <Link href="/about" className="font-heading text-2xl font-bold text-on-surface dark:text-white" onClick={() => setIsMobileMenuOpen(false)}>About Us</Link>
               <div className="pt-8">
-                <button className="glass-btn py-3 px-8 text-lg font-bold rounded-full w-full">Partner With Us</button>
+                <a href={mailto('Partnership enquiry')} className="glass-btn block text-center py-3 px-8 text-lg font-bold rounded-full w-full">Partner With Us</a>
               </div>
             </div>
           </motion.div>

@@ -5,6 +5,7 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import { motion, useScroll } from 'framer-motion';
 import { CMS_DATA } from '@/lib/data';
+import { mailto } from '@/lib/contact';
 
 export default function GrassrootsPage() {
   
@@ -186,7 +187,7 @@ export default function GrassrootsPage() {
                   <li className="flex items-center gap-2"><span className="material-symbols-outlined text-primary text-sm">check_circle</span> Women Entrepreneurs Network</li>
                   <li className="flex items-center gap-2"><span className="material-symbols-outlined text-primary text-sm">check_circle</span> Youth Skill Mapping</li>
                 </ul>
-                <button className="text-primary font-bold hover:underline flex items-center gap-1">Learn more <span className="material-symbols-outlined text-sm">arrow_forward</span></button>
+                <a href={mailto('Community Leadership Programs')} className="w-fit text-primary font-bold hover:underline flex items-center gap-1">Learn more <span className="material-symbols-outlined text-sm">arrow_forward</span></a>
               </div>
             </motion.div>
 
@@ -212,7 +213,8 @@ export default function GrassrootsPage() {
             </motion.div>
 
             {/* Two small blocks underneath */}
-            <motion.div 
+            <motion.a 
+              href={mailto('Diaspora Connect')}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -224,9 +226,10 @@ export default function GrassrootsPage() {
                 <span className="material-symbols-outlined text-outline">north_east</span>
               </div>
               <p className="text-sm text-on-surface-variant">Engaging global Biharis to fund local initiatives.</p>
-            </motion.div>
+            </motion.a>
 
-            <motion.div 
+            <motion.a 
+              href={mailto('Volunteering')}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -242,7 +245,7 @@ export default function GrassrootsPage() {
                   <p className="text-xs text-on-surface-variant">Join our volunteering network.</p>
                 </div>
               </div>
-            </motion.div>
+            </motion.a>
 
           </div>
         </section>

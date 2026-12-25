@@ -17,7 +17,7 @@ export default function HeritageToursPage() {
             transition={{ duration: 0.8 }}
             className="glass-panel p-16 text-center border-t-8 border-t-on-secondary-container"
           >
-            <div className="w-20 h-20 bg-on-secondary-container/10 text-on-secondary-container rounded-full flex items-center justify-center mx-auto mb-6">
+            <div className="w-20 h-20 bg-on-secondary-container/10 text-on-secondary-container dark:text-secondary-fixed rounded-full flex items-center justify-center mx-auto mb-6">
               <span className="material-symbols-outlined text-4xl">hub</span>
             </div>
             <h1 className="font-h1 text-[40px] font-bold text-on-surface mb-4">Know Bihar Heritage Tours</h1>

@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence, Variants } from 'framer-motion';
 import Link from 'next/link';
+import { formatDate } from '@/lib/date';
 
 export interface Publication {
   _id: string;
@@ -50,13 +51,6 @@ export default function ResearchGrid({ initialPublications }: ResearchGridProps)
       scale: 1, 
       transition: { type: "spring", stiffness: 100, damping: 15 } 
     }
-  };
-
-  // Helper for displaying dates nicely
-  const formatDate = (dateString: string) => {
-    if (!dateString) return '';
-    const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   };
 
   return (
@@ -134,7 +128,7 @@ export default function ResearchGrid({ initialPublications }: ResearchGridProps)
                     </div>
                     <span>{item.author || "BRAIN Team"}</span>
                   </div>
-                  <span>{formatDate(item.publishedAt)}</span>
+                  <span>{formatDate(item.publishedAt, 'short')}</span>
                 </div>
               </motion.div>
             </Link>

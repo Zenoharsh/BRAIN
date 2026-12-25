@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { CONTACT_EMAIL, SOCIAL_LINKS } from '@/lib/contact';
 
 export default function Footer() {
   return (
@@ -14,10 +15,10 @@ export default function Footer() {
               Knowledge-to-Impact: From rigorous research to tangible rural transformation. Building a knowledge-driven future for Bihar.
             </p>
             
-            {/* Social Media Placeholders */}
+            {/* Social Media (only profiles with a URL are shown) */}
             <div className="flex gap-4 mt-auto">
-              {['facebook', 'twitter', 'instagram', 'linkedin'].map((social) => (
-                <a key={social} href={`#${social}`} className="w-10 h-10 rounded-full bg-surface-dim dark:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-colors" aria-label={social}>
+              {Object.entries(SOCIAL_LINKS).filter(([, url]) => url).map(([social, url]) => (
+                <a key={social} href={url} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-surface-dim dark:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-colors" aria-label={social}>
                   {social === 'facebook' && (
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" /></svg>
                   )}
@@ -43,6 +44,7 @@ export default function Footer() {
               <Link href="/about" className="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors">About Us</Link>
               <Link href="/research" className="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors">Research</Link>
               <Link href="/grassroots" className="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors">Grassroots</Link>
+              <a href="/yearbook-2026" className="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors">Bihar Year Book 2026</a>
             </div>
           </div>
 
@@ -65,7 +67,7 @@ export default function Footer() {
               <p className="mb-4">Bihar, India</p>
               <p>
                 <span className="font-semibold text-on-surface">Email: </span>
-                <a href="mailto:brainfoundationbihar@gmail.com" className="hover:text-primary transition-colors">brainfoundationbihar@gmail.com</a>
+                <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-primary transition-colors">{CONTACT_EMAIL}</a>
               </p>
             </address>
           </div>
