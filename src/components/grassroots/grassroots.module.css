@@ -1,0 +1,108 @@
+/* Map */
+.pulse::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #f6b21b;
+  animation: pulse 2.6s ease-out infinite;
+}
+
+.rosette {
+  animation: turn 80s linear infinite;
+}
+
+.district {
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.district:hover {
+  filter: brightness(1.12);
+}
+
+/* Bridge */
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 0.5s ease-in-out infinite alternate;
+}
+
+.stride {
+  animation: stride 0.55s ease-in-out infinite alternate;
+}
+
+.waves {
+  position: absolute;
+  inset: 12px -44px 0;
+  animation: drift 7s linear infinite;
+}
+
+.waves + .waves {
+  animation-direction: reverse;
+  animation-duration: 11s;
+}
+
+.bob {
+  animation: bob 5s ease-in-out infinite;
+}
+
+/* Banyan */
+.canopy {
+  transform-origin: 50% 90%;
+  animation: sway 8s ease-in-out infinite alternate;
+}
+
+.hop {
+  transform-origin: 50% 100%;
+  animation: hop 4.5s ease-in-out infinite;
+}
+
+.leaf {
+  position: absolute;
+  opacity: 0;
+  animation: fall 11s linear infinite;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); opacity: 0.85; }
+  70%, to { transform: scale(2.6); opacity: 0; }
+}
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes flicker {
+  from { transform: rotate(-5deg) scaleY(0.94); }
+  to { transform: rotate(6deg) scaleY(1.08); }
+}
+@keyframes stride { to { transform: translateY(-7px); } }
+@keyframes drift { to { transform: translateX(44px); } }
+@keyframes bob { 50% { transform: translateY(6px) rotate(1.2deg); } }
+@keyframes sway {
+  from { transform: rotate(-0.8deg); }
+  to { transform: rotate(0.8deg); }
+}
+@keyframes hop {
+  0%, 78%, 100% { transform: translateY(0); }
+  84% { transform: translateY(-14px) rotate(-4deg); }
+  90% { transform: translateY(0); }
+  95% { transform: translateY(-7px) rotate(3deg); }
+}
+@keyframes fall {
+  0% { transform: translate(0, 0) rotate(0); opacity: 0; }
+  8% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate(-90px, 420px) rotate(400deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse::before,
+  .rosette,
+  .flame,
+  .stride,
+  .waves,
+  .bob,
+  .canopy,
+  .hop,
+  .leaf {
+    animation: none;
+  }
+}
