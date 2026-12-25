@@ -114,6 +114,7 @@ export default function Navigation() {
             <li><Link className={`font-body-md transition-colors duration-200 ${textColor}`} href="/">Home</Link></li>
             <li><Link className={`font-body-md transition-colors duration-200 ${textColor}`} href="/research">Research</Link></li>
             <li><Link className={`font-body-md transition-colors duration-200 ${textColor}`} href="/grassroots">Grassroots</Link></li>
+            <li><a className={`font-body-md transition-colors duration-200 ${textColor}`} href="/yearbook-2026">Year Book</a></li>
             <li><Link className={`font-body-md transition-colors duration-200 ${textColor}`} href="/about">About Us</Link></li>
           </ul>
 
@@ -165,6 +166,7 @@ export default function Navigation() {
               <Link href="/" className="font-heading text-2xl font-bold text-on-surface dark:text-white" onClick={() => setIsMobileMenuOpen(false)}>Home</Link>
               <Link href="/research" className="font-heading text-2xl font-bold text-on-surface dark:text-white" onClick={() => setIsMobileMenuOpen(false)}>Research</Link>
               <Link href="/grassroots" className="font-heading text-2xl font-bold text-on-surface dark:text-white" onClick={() => setIsMobileMenuOpen(false)}>Grassroots</Link>
+              <a href="/yearbook-2026" className="font-heading text-2xl font-bold text-on-surface dark:text-white">Year Book</a>
               <Link href="/about" className="font-heading text-2xl font-bold text-on-surface dark:text-white" onClick={() => setIsMobileMenuOpen(false)}>About Us</Link>
               <div className="pt-8">
                 <a href={mailto('Partnership enquiry')} className="glass-btn block text-center py-3 px-8 text-lg font-bold rounded-full w-full">Partner With Us</a>

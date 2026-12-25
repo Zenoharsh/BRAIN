@@ -44,6 +44,7 @@ export default function Footer() {
               <Link href="/about" className="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors">About Us</Link>
               <Link href="/research" className="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors">Research</Link>
               <Link href="/grassroots" className="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors">Grassroots</Link>
+              <a href="/yearbook-2026" className="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors">Bihar Year Book 2026</a>
             </div>
           </div>
 
