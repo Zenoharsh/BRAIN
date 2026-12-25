@@ -1,40 +1,66 @@
-import React from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { PortableText, type PortableTextComponents } from '@portabletext/react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
-import { client } from '@/sanity/lib/client';
+import PatternStrip from '@/components/mithila/PatternStrip';
 import { formatDate } from '@/lib/date';
-import { PortableText } from '@portabletext/react';
-
-interface Props {
-  params: {
-    slug: string;
-  };
-}
+import { coverUrl, getPublication, type PublicationWithContent } from '@/sanity/publications';
 
 export const revalidate = 60;
 
-// PortableText Custom Components for better styling
-const ptComponents = {
+interface Props {
+  params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getPublication(slug);
+  if (!post) return { title: 'Page not found | BRAIN Foundation' };
+  const title = `${post.title} | BRAIN Foundation`;
+  return {
+    title,
+    description: post.excerpt,
+    openGraph: {
+      type: 'article',
+      title,
+      description: post.excerpt,
+      publishedTime: post.publishedAt,
+      images: post.cover ? [coverUrl(post.cover, 1200, 630)] : undefined,
+    },
+  };
+}
+
+const text = 'text-[18px] leading-[1.75] text-ink/95 dark:text-cream/95';
+
+const components: PortableTextComponents = {
   block: {
-    h1: ({ children }: any) => <h1 className="text-4xl font-extrabold text-on-surface mb-6 mt-12">{children}</h1>,
-    h2: ({ children }: any) => <h2 className="text-3xl font-bold text-on-surface mb-5 mt-10">{children}</h2>,
-    h3: ({ children }: any) => <h3 className="text-2xl font-bold text-on-surface mb-4 mt-8">{children}</h3>,
-    normal: ({ children }: any) => <p className="text-lg text-on-surface-variant leading-relaxed mb-6">{children}</p>,
-    blockquote: ({ children }: any) => <blockquote className="border-l-4 border-primary pl-6 py-2 my-8 italic text-xl text-on-surface bg-on-surface/5 rounded-r-lg">{children}</blockquote>,
+    h1: ({ children }) => <h2 className="mt-14 mb-5 text-[34px] leading-tight text-ink dark:text-cream">{children}</h2>,
+    h2: ({ children }) => <h2 className="mt-14 mb-5 text-[32px] leading-tight text-ink dark:text-cream">{children}</h2>,
+    h3: ({ children }) => <h3 className="mt-10 mb-4 font-display text-[26px] leading-tight text-ink dark:text-cream">{children}</h3>,
+    h4: ({ children }) => <h4 className="mt-8 mb-3 text-[20px] font-bold text-ink dark:text-cream">{children}</h4>,
+    normal: ({ children }) => <p className={`mb-6 ${text}`}>{children}</p>,
+    blockquote: ({ children }) => (
+      <blockquote className="my-9 rounded-2xl bg-marigold/25 px-7 py-6 text-[21px] leading-relaxed font-medium text-ink dark:bg-marigold/15 dark:text-cream">{children}</blockquote>
+    ),
   },
   list: {
-    bullet: ({ children }: any) => <ul className="list-disc pl-8 mb-6 space-y-2 text-lg text-on-surface-variant">{children}</ul>,
-    number: ({ children }: any) => <ol className="list-decimal pl-8 mb-6 space-y-2 text-lg text-on-surface-variant">{children}</ol>,
+    bullet: ({ children }) => <ul className={`mb-7 list-disc space-y-2 pl-6 marker:text-[#c8202f] dark:marker:text-marigold ${text}`}>{children}</ul>,
+    number: ({ children }) => <ol className={`mb-7 list-decimal space-y-2 pl-6 marker:font-bold ${text}`}>{children}</ol>,
   },
   marks: {
-    strong: ({ children }: any) => <strong className="font-bold text-on-surface">{children}</strong>,
-    link: ({ children, value }: any) => {
+    strong: ({ children }) => <strong className="font-bold text-ink dark:text-cream">{children}</strong>,
+    link: ({ children, value }) => {
       // An editor can save a link without a URL; show it as plain text
       if (!value?.href) return <>{children}</>;
-      const rel = !value.href.startsWith('/') ? 'noreferrer noopener' : undefined;
+      const isExternal = !value.href.startsWith('/');
       return (
-        <a href={value.href} rel={rel} className="text-primary hover:underline decoration-2 underline-offset-2">
+        <a
+          href={value.href}
+          rel={isExternal ? 'noreferrer noopener' : undefined}
+          className="font-semibold text-ink underline decoration-marigold decoration-[3px] underline-offset-4 hover:bg-marigold/30 dark:text-cream"
+        >
           {children}
         </a>
       );
@@ -42,76 +68,62 @@ const ptComponents = {
   },
 };
 
-export default async function PublicationPage({ params }: Props) {
-  // Await the params before accessing them (Next.js 15+ requirement)
-  const resolvedParams = await params;
-  
-  const query = `*[_type == "publication" && slug.current == $slug][0]`;
-  const post = await client.fetch(query, { slug: resolvedParams.slug });
+function readingMinutes(content: PublicationWithContent['content']): number {
+  const words = (content ?? [])
+    .flatMap((block) => (Array.isArray(block.children) ? block.children : []))
+    .reduce((count, child) => count + (typeof child.text === 'string' ? child.text.split(/\s+/).filter(Boolean).length : 0), 0);
+  return Math.max(1, Math.round(words / 200));
+}
 
-  if (!post) {
-    notFound();
-  }
+export default async function PublicationPage({ params }: Props) {
+  const { slug } = await params;
+  const post = await getPublication(slug);
+  if (!post) notFound();
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-background">
+    <div className="relative flex min-h-screen flex-col bg-[#fffaf0] dark:bg-night">
       <Navigation />
 
       <main className="flex-grow">
-        {/* Cinematic Hero Section */}
-        <header className="relative pt-32 pb-24 overflow-hidden border-b border-white/10 dark:border-white/5">
-          {/* Background Gradients */}
-          <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent z-0" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-primary/20 blur-[150px] rounded-full pointer-events-none z-0" />
-          
-          <div className="max-w-4xl mx-auto px-6 relative z-10 text-center">
-            {/* Category and Tags */}
-            <div className="flex flex-wrap justify-center items-center gap-3 mb-8">
-              <span className="text-[13px] font-bold uppercase tracking-widest text-primary bg-primary/10 px-4 py-1.5 rounded-full">
-                {post.category}
-              </span>
-              {post.tags?.map((tag: string, i: number) => (
-                <span key={i} className="text-[13px] font-medium text-on-surface-variant border border-on-surface-variant/20 px-3 py-1.5 rounded-full bg-surface/50 backdrop-blur-sm">
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            {/* Title */}
-            <h1 className="font-h1 text-[48px] md:text-[64px] leading-tight font-extrabold text-on-surface mb-8 tracking-tight">
-              {post.title}
-            </h1>
-            
-            {/* Excerpt as subtitle */}
-            {post.excerpt && (
-              <p className="text-xl md:text-2xl text-on-surface-variant leading-relaxed mb-10 max-w-3xl mx-auto font-light">
-                {post.excerpt}
-              </p>
-            )}
-
-            {/* Metadata (Author & Date) */}
-            <div className="flex justify-center items-center gap-6 text-on-surface-variant font-medium">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-bold text-lg shadow-lg">
-                  {post.author?.charAt(0) || "B"}
-                </div>
-                <span className="text-[16px] text-on-surface">{post.author || "BRAIN Team"}</span>
-              </div>
-              <div className="w-1.5 h-1.5 rounded-full bg-on-surface-variant/40" />
-              <span className="text-[16px]">{formatDate(post.publishedAt)}</span>
-            </div>
+        <header className="bg-cream pt-28 dark:bg-ink">
+          <div className="mx-auto max-w-3xl px-6 pb-14">
+            <Link href="/research" className="mb-8 inline-flex items-center gap-2 py-2 font-semibold text-ink underline-offset-4 hover:underline dark:text-cream">
+              <span className="material-symbols-outlined !text-[20px]" aria-hidden="true">arrow_back</span>
+              All publications
+            </Link>
+            <p className="mb-5 w-fit rounded-full bg-ink px-4 py-1.5 text-[14px] font-bold text-white dark:bg-marigold dark:text-ink">{post.category}</p>
+            <h1 className="mb-6 text-[clamp(34px,8vw,58px)] leading-[1.08] text-ink text-balance dark:text-cream">{post.title}</h1>
+            {post.excerpt && <p className="mb-8 text-[20px] leading-relaxed text-ink/90 dark:text-cream/90">{post.excerpt}</p>}
+            <p className="text-[16px] font-semibold text-ink dark:text-cream">
+              {post.author || 'BRAIN Team'}, {formatDate(post.publishedAt)}
+            </p>
+            <p className="mt-1 text-[16px] text-ink/85 dark:text-cream/85">{readingMinutes(post.content)} min read</p>
           </div>
+          <PatternStrip />
         </header>
 
-        {/* Article Content Container */}
-        <article className="max-w-3xl mx-auto px-6 py-20 relative z-10">
-          <div className="prose prose-lg dark:prose-invert max-w-3xl mx-auto mt-12 px-4 md:px-0 text-on-surface-variant dark:text-gray-300">
-            {post.content ? (
-              <PortableText value={post.content} components={ptComponents} />
-            ) : (
-              <p className="text-center text-on-surface-variant italic">No content available for this publication.</p>
-            )}
-          </div>
+        <article className="mx-auto max-w-3xl px-6 pt-14 pb-24">
+          {post.cover && (
+            <img
+              src={coverUrl(post.cover, 1440, 810)}
+              alt={post.cover.alt ?? ''}
+              width={1440}
+              height={810}
+              className="mb-12 h-auto w-full rounded-3xl border-[2.5px] border-ink dark:border-cream/40"
+            />
+          )}
+          {post.content ? (
+            <PortableText value={post.content} components={components} />
+          ) : (
+            <p className={text}>The full text of this publication is not online yet.</p>
+          )}
+          {!!post.tags?.length && (
+            <ul aria-label="Tags" className="mt-14 flex flex-wrap gap-2.5">
+              {post.tags.map((tag) => (
+                <li key={tag} className="rounded-full border-2 border-ink/70 px-4 py-1 text-[15px] font-semibold text-ink dark:border-cream/60 dark:text-cream">{tag}</li>
+              ))}
+            </ul>
+          )}
         </article>
       </main>
 

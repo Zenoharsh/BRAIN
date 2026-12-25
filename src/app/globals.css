@@ -172,6 +172,16 @@
     box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
   }
 
+  .perch {
+    transform-origin: 40% 100%;
+    animation: perch 5s ease-in-out infinite;
+  }
+
+  .breeze {
+    transform-origin: 50% 0;
+    animation: breeze 6s ease-in-out infinite alternate;
+  }
+
   .btn-marigold,
   .btn-ink {
     display: inline-flex;
@@ -297,6 +307,27 @@
   }
 }
 
+@keyframes perch {
+  0%, 82%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  87% {
+    transform: translateY(-10%) rotate(-5deg);
+  }
+  93% {
+    transform: translateY(0) rotate(4deg);
+  }
+}
+
+@keyframes breeze {
+  from {
+    transform: rotate(-0.7deg);
+  }
+  to {
+    transform: rotate(0.7deg);
+  }
+}
+
 @keyframes strip-drift {
   to {
     transform: translateX(calc(var(--strip, 34px) * -794 / 30 / 21));
@@ -319,6 +350,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .perch,
+  .breeze,
   .pattern-strip > div,
   .fish,
   .float-slow {

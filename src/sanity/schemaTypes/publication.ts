@@ -54,6 +54,21 @@ export const publicationType = defineType({
       description: 'A short summary for the cards',
     }),
     defineField({
+      name: 'cover',
+      title: 'Cover image',
+      type: 'image',
+      description: 'Optional. Without one, the website shows a Mithila drawing. Set the hotspot to the part that must stay visible.',
+      options: { hotspot: true },
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Image description',
+          type: 'string',
+          description: 'Describes the picture for people who cannot see it',
+        }),
+      ],
+    }),
+    defineField({
       name: 'tags',
       title: 'Tags',
       type: 'array',

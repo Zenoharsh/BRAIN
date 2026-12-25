@@ -29,7 +29,7 @@ the Mithila art of the Bihar Year Book, while keeping some of the glass look.
 4. (done) Rest of Home: Year Book feature, closing scene
 5. (done) Shared parts: menu, buttons, borders, footer, dark mode
 6. (done) Grassroots, including the heading that overflows on phones and the bridge line over text
-7. Research and article pages, plus a branded error page for when Sanity is down
+7. (done) Research and article pages, plus a branded error page for when Sanity is down
 8. About, with names and roles always visible
 
 ## Later
