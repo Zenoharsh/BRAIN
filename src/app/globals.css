@@ -86,6 +86,13 @@
   /* Font Families */
   --font-sans: var(--font-dm-sans), sans-serif;
   --font-heading: var(--font-outfit), sans-serif;
+  --font-display: var(--font-rozha), Georgia, serif;
+
+  /* Mithila palette, from the Bihar Year Book */
+  --color-ink: #1b1440;
+  --color-marigold: #f6b21b;
+  --color-cream: #fdf3dc;
+  --color-night: #130d2c;
 
   --font-h1: var(--font-heading);
   --font-h2: var(--font-heading);
@@ -110,6 +117,9 @@
   }
 }
 
+/* Write only the standard backdrop-filter here. When the -webkit- version is
+   written too, the CSS build drops the standard one and Chrome and Firefox
+   lose the blur. The build adds the prefix for Safari itself. */
 @layer utilities {
   .bridge-curve {
     border-bottom-left-radius: 50% 100%;
@@ -127,7 +137,6 @@
   .glass-panel {
     background: rgba(255, 255, 255, 0.6);
     backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.9);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
     border-radius: 1rem;
@@ -140,10 +149,54 @@
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
   }
 
+  /* Glass that sits on top of painted scenes: clear enough to show colour,
+     solid enough to read small text on */
+  .glass-scene {
+    background: rgba(255, 255, 255, 0.74);
+    backdrop-filter: blur(14px) saturate(1.5);
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 14px 40px rgba(27, 20, 64, 0.18);
+    border-radius: 1.25rem;
+  }
+
+  .dark .glass-scene {
+    background: rgba(19, 13, 44, 0.74);
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .pattern-strip {
+    position: relative;
+    height: var(--strip, 34px);
+    overflow: hidden;
+  }
+
+  /* The pattern repeats every 1/21 of its 794x30 tile, so drifting by one
+     repeat loops without a seam */
+  .pattern-strip > div {
+    position: absolute;
+    inset: 0 -100px 0 0;
+    background-size: auto 100%;
+    animation: strip-drift 5s linear infinite;
+  }
+
+  .fish {
+    width: calc(var(--wheel) * 0.1862);
+    transform-origin: 45.1% 50.8%;
+    margin-left: calc(var(--wheel) * -0.084);
+    margin-top: calc(var(--wheel) * -0.0502);
+    animation: fish-swim 2.6s ease-in-out infinite;
+  }
+
+  @media (min-width: 40rem) {
+    .float-slow {
+      animation: float-slow 8s ease-in-out infinite;
+    }
+  }
+
   .glass-btn {
     background: linear-gradient(135deg, rgba(0, 89, 187, 0.9) 0%, rgba(0, 104, 117, 0.9) 100%);
     backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.3);
     box-shadow: 0 4px 15px rgba(0, 89, 187, 0.2);
     color: #ffffff;
@@ -160,7 +213,6 @@
   .glass-btn-outline {
     background: rgba(255, 255, 255, 0.2);
     backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     border: 2px solid transparent;
     color: var(--color-primary);
     transition: all 0.3s ease;
@@ -204,6 +256,35 @@
 
   .hide-scrollbar::-webkit-scrollbar {
     display: none;
+  }
+}
+
+@keyframes strip-drift {
+  to {
+    transform: translateX(calc(var(--strip, 34px) * -794 / 30 / 21));
+  }
+}
+
+@keyframes fish-swim {
+  0%, 100% {
+    transform: rotate(-5deg) skewY(2deg);
+  }
+  50% {
+    transform: rotate(5deg) skewY(-2deg);
+  }
+}
+
+@keyframes float-slow {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pattern-strip > div,
+  .fish,
+  .float-slow {
+    animation: none;
   }
 }
 

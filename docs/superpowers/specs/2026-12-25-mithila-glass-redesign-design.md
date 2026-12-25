@@ -1,0 +1,33 @@
+# Mithila and glass redesign
+
+## Intent
+Make the site feel like Bihar rather than a generic tech company, by bringing in
+the Mithila art of the Bihar Year Book, while keeping some of the glass look.
+
+## Approaches
+- A. Today's glass site with patterned borders and marigold touches. Safest, still generic.
+- **B. Painted scenes with frosted glass cards on top. Picked:** glass needs colour behind it to show.
+- C. Flat year book style, no glass. Boldest, but loses the glass look.
+
+## Agreed
+- The "Explore Our Pillars" button still travels down the page and becomes the
+  BRAIN hub, now at the centre of the year book's fish wheel.
+- The dotted Bihar map goes, page by page, as each page is repainted. In return
+  the new artwork moves: turning wheel, swimming fish, drifting borders.
+- One or two painted scenes per page, no more.
+- Built and reviewed one step at a time.
+
+## Builder's calls
+- Headings in Rozha One (the year book's font), body text stays DM Sans.
+- Palette: ink, marigold, cream; a deep night colour for dark mode.
+- All idle movement stops for visitors who ask for reduced motion.
+
+## Steps
+1. Overall look (done)
+2. Top of Home: headline, one line on what BRAIN does, lighter video with a still image
+3. Flywheel: fish wheel, movement, phone layout
+4. Rest of Home: Year Book feature, closing scene
+5. Shared parts: menu, buttons, borders, footer, dark mode
+6. Grassroots, including the heading that overflows on phones and the bridge line over text
+7. Research and article pages, including the washed-out selected tab
+8. About, with names and roles always visible

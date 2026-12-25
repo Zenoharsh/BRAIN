@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Outfit } from "next/font/google";
+import { DM_Sans, Outfit, Rozha_One } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -12,6 +12,12 @@ const dmSans = DM_Sans({
 
 const outfit = Outfit({
   variable: "--font-outfit",
+  subsets: ["latin"],
+});
+
+const rozha = Rozha_One({
+  variable: "--font-rozha",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -29,7 +35,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${dmSans.variable} ${outfit.variable} antialiased scroll-smooth font-sans`}
+      className={`${dmSans.variable} ${outfit.variable} ${rozha.variable} antialiased scroll-smooth font-sans`}
     >
       <head>
         <link

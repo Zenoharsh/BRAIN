@@ -87,7 +87,7 @@ export default function Navigation() {
         transition={{ duration: 0.4, ease: "easeInOut" }}
         className={`pointer-events-auto relative ${
           isCompact 
-            ? "glass-panel shadow-2xl border-b border-on-surface-variant/10 dark:border-white/10" 
+            ? "glass-panel !bg-white/90 dark:!bg-night/90 shadow-2xl border-b border-on-surface-variant/10 dark:border-white/10" 
             : "bg-transparent border-transparent shadow-none"
         }`}
       >
