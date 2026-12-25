@@ -159,13 +159,12 @@ export default function HomePage() {
               <p className="text-[18px] leading-relaxed text-ink/90 dark:text-cream/90 mb-10">
                 The BRAIN Foundation serves as the ultimate connective platform. We bring together academic rigor, pragmatic policymaking, and dynamic grassroots communities to co-create sustainable, inclusive growth across the state.
               </p>
-              <Link href="/about" className="inline-block rounded-full bg-ink px-9 py-4 font-bold text-white transition-transform hover:-translate-y-0.5 dark:bg-marigold dark:text-ink">
+              <Link href="/about" className="btn-ink px-9 py-4">
                 Read Our Story
               </Link>
             </motion.div>
           </div>
         </LotusLake>
-        <PatternStrip />
 
       </main>
 

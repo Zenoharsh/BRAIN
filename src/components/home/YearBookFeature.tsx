@@ -7,10 +7,10 @@ const BOOK = '/yearbook-2026';
 const LIGHT = 'text-white';
 const DARK = 'text-ink';
 
-// Names, colours and themes match the contents page of the year book
+// Names, colours and themes follow the contents page of the year book (February a shade darker, for contrast)
 const MONTHS = [
   { slug: 'january', name: 'January', hindi: 'जनवरी', theme: 'Sankranti, startups and three Padma Shri honours', bg: '#8ed0e6', text: DARK },
-  { slug: 'february', name: 'February', hindi: 'फ़रवरी', theme: 'Six Ramsar wetlands', bg: '#12858f', text: LIGHT },
+  { slug: 'february', name: 'February', hindi: 'फ़रवरी', theme: 'Six Ramsar wetlands', bg: '#0f7a84', text: LIGHT },
   { slug: 'march', name: 'March', hindi: 'मार्च', theme: 'Bihar Diwas', bg: '#f28ba8', text: DARK },
   { slug: 'april', name: 'April', hindi: 'अप्रैल', theme: 'Golghar and Tikuli art', bg: '#f9c22e', text: DARK },
   { slug: 'may', name: 'May', hindi: 'मई', theme: 'Malmas Mela and a relay medal', bg: '#a8d45a', text: DARK },
@@ -63,7 +63,7 @@ export default function YearBookFeature() {
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-3">
-          <a href={BOOK} className="rounded-full bg-ink px-8 py-4 font-bold text-white transition-transform hover:-translate-y-0.5 dark:bg-marigold dark:text-ink">
+          <a href={BOOK} className="btn-ink px-8 py-4">
             Open the Year Book
           </a>
           {!reduceMotion && (

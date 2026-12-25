@@ -27,7 +27,11 @@ the Mithila art of the Bihar Year Book, while keeping some of the glass look.
 2. (done) Top of Home: headline, one line on what BRAIN does, lighter video with a still image
 3. (done) Flywheel: fish wheel, movement, phone layout
 4. (done) Rest of Home: Year Book feature, closing scene
-5. Shared parts: menu, buttons, borders, footer, dark mode
+5. (done) Shared parts: menu, buttons, borders, footer, dark mode
 6. Grassroots, including the heading that overflows on phones and the bridge line over text
-7. Research and article pages, including the washed-out selected tab
+7. Research and article pages, plus a branded error page for when Sanity is down
 8. About, with names and roles always visible
+
+## Later
+- Partner button opens an email for now. A proper form can come later, saving
+  enquiries into the existing Sanity CMS.

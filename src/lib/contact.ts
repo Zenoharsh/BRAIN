@@ -7,6 +7,6 @@ export const mailto = (subject: string) =>
 export const SOCIAL_LINKS = {
   facebook: '',
   twitter: '',
-  instagram: '',
+  instagram: 'https://www.instagram.com/_brainfoundation/',
   linkedin: '',
 };

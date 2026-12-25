@@ -48,7 +48,7 @@ export default function RootLayout({
           }
         `}</style>
       </head>
-      <body className="bg-gradient-to-b from-[#f6faff] to-[#ffffff] dark:from-[#090b0d] dark:to-[#11151a] min-h-screen bg-fixed flex flex-col font-sans text-on-surface dark:text-white antialiased">
+      <body className="bg-gradient-to-b from-cream to-[#fffaf0] dark:from-night dark:to-ink min-h-screen bg-fixed flex flex-col font-sans text-on-surface dark:text-white antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           {/* Experimental Background Element */}
           <SiteBackground />
