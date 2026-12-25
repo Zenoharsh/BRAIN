@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DM_Sans, Outfit, Rozha_One } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { SITE_URL } from "@/lib/site";
 import SmoothScroll from "@/components/SmoothScroll";
 
 const dmSans = DM_Sans({
@@ -21,6 +22,7 @@ const rozha = Rozha_One({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "BRAIN Foundation",
   description: "Building a knowledge-driven future for Bihar.",
 };
