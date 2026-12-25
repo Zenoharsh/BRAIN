@@ -7,16 +7,17 @@ import JourneyButton from '@/components/home/JourneyButton';
 import YearBookFeature from '@/components/home/YearBookFeature';
 import FishWheel from '@/components/mithila/FishWheel';
 import LotusLake from '@/components/mithila/LotusLake';
+import MithilaIcon, { type IconName } from '@/components/mithila/MithilaIcon';
 import PatternStrip from '@/components/mithila/PatternStrip';
 import { motion, useMotionValue, useScroll, useTransform } from 'framer-motion';
 import Link from 'next/link';
 import { CMS_DATA } from '@/lib/data';
 
-const PILLARS = [
-  { href: '/research', icon: 'biotech', color: 'bg-[#1d6fa5]' },
-  { href: '/grassroots', icon: 'nature_people', color: 'bg-[#1f7a4c]' },
-  { href: '/bihar-mart', icon: 'storefront', color: 'bg-[#c2316a]' },
-  { href: '/heritage-tours', icon: 'account_balance', color: 'bg-[#c8202f]' },
+const PILLARS: { href: string; icon: IconName }[] = [
+  { href: '/research', icon: 'research' },
+  { href: '/grassroots', icon: 'rural-life' },
+  { href: '/bihar-mart', icon: 'market' },
+  { href: '/heritage-tours', icon: 'heritage' },
 ];
 
 export default function HomePage() {
@@ -102,7 +103,7 @@ export default function HomePage() {
 
               <div className="relative z-30 pointer-events-none grid grid-cols-1 gap-5 -mt-8 sm:mt-0 sm:h-full sm:grid-cols-2 sm:content-between sm:justify-between">
                 {CMS_DATA.strategy.pillars.map((pillar, index) => {
-                  const { href, icon, color } = PILLARS[index];
+                  const { href, icon } = PILLARS[index];
                   return (
                     <div
                       key={pillar.id}
@@ -118,9 +119,7 @@ export default function HomePage() {
                         className="glass-scene h-full"
                       >
                         <Link href={href} className="flex h-full flex-col p-6">
-                          <span className={`mb-4 flex h-12 w-12 items-center justify-center rounded-full border-2 border-ink text-white ${color}`}>
-                            <span className="material-symbols-outlined" aria-hidden="true">{icon}</span>
-                          </span>
+                          <MithilaIcon name={icon} className="mb-3 h-[76px] w-[76px]" />
                           <h3 className="font-display text-[22px] leading-tight text-ink dark:text-cream mb-2">
                             {pillar.name.split('(')[0].trim()}
                           </h3>

@@ -6,6 +6,7 @@ import Footer from '@/components/Footer';
 import BanyanScene from '@/components/grassroots/BanyanScene';
 import BiharMap from '@/components/grassroots/BiharMap';
 import LastMileBridge from '@/components/grassroots/LastMileBridge';
+import MithilaIcon from '@/components/mithila/MithilaIcon';
 import PatternStrip from '@/components/mithila/PatternStrip';
 import { motion } from 'framer-motion';
 import { mailto } from '@/lib/contact';
@@ -16,12 +17,6 @@ const rise = (delay = 0) => ({
   viewport: { once: true, margin: '-60px' },
   transition: { duration: 0.6, delay },
 });
-
-const Medallion = ({ icon, color }: { icon: string; color: string }) => (
-  <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-ink text-white ${color}`}>
-    <span className="material-symbols-outlined" aria-hidden="true">{icon}</span>
-  </span>
-);
 
 const heading = 'font-display leading-tight text-ink dark:text-cream';
 const body = 'leading-relaxed text-ink/90 dark:text-cream/90';
@@ -58,7 +53,7 @@ export default function GrassrootsPage() {
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-6">
               <motion.div {...rise()} className="glass-scene p-7 md:col-span-6 md:p-9 lg:col-span-4">
-                <Medallion icon="group_add" color="bg-[#1d6fa5]" />
+                <MithilaIcon name="leadership" className="h-24 w-24" />
                 <h3 className={`${heading} mt-5 mb-3 text-[30px]`}>Community Leadership Programs</h3>
                 <p className={`${body} mb-6 max-w-xl text-[17px]`}>
                   We invest in local leaders. Through targeted workshops, women empowerment drives, and entrepreneurial training, we build the human capital necessary to sustain rural development.
@@ -66,7 +61,7 @@ export default function GrassrootsPage() {
                 <ul className="mb-7 space-y-3 font-semibold text-ink dark:text-cream">
                   {['Panchayat Governance Training', 'Women Entrepreneurs Network', 'Youth Skill Mapping'].map((item) => (
                     <li key={item} className="flex items-center gap-3">
-                      <span className="material-symbols-outlined flex h-6 w-6 items-center justify-center rounded-full bg-marigold !text-[17px] text-ink" aria-hidden="true">check</span>
+                      <img src="/mithila/icons/bullet-flower.svg" alt="" className="h-7 w-7 shrink-0" />
                       {item}
                     </li>
                   ))}
@@ -75,7 +70,7 @@ export default function GrassrootsPage() {
               </motion.div>
 
               <motion.div {...rise(0.1)} className="glass-scene p-7 md:col-span-6 md:p-9 lg:col-span-2">
-                <Medallion icon="school" color="bg-[#1f7a4c]" />
+                <MithilaIcon name="education" className="h-24 w-24" />
                 <h3 className={`${heading} mt-5 mb-3 text-[26px]`}>Educational Support &amp; Learning</h3>
                 <p className={`${body} text-[16px]`}>
                   Redesigning the learning ecosystem. We support &lsquo;Jan Shiksha&rsquo; night schools for working adults and provide critical learning materials to under-resourced public schools.
@@ -83,8 +78,8 @@ export default function GrassrootsPage() {
               </motion.div>
 
               {[
-                { title: 'Diaspora Connect', text: 'Engaging global Biharis to fund local initiatives.', icon: 'public', color: 'bg-[#c2316a]', subject: 'Diaspora Connect' },
-                { title: 'Get Involved', text: 'Join our volunteering network.', icon: 'handshake', color: 'bg-[#c8202f]', subject: 'Volunteering' },
+                { title: 'Diaspora Connect', text: 'Engaging global Biharis to fund local initiatives.', icon: 'diaspora' as const, subject: 'Diaspora Connect' },
+                { title: 'Get Involved', text: 'Join our volunteering network.', icon: 'volunteering' as const, subject: 'Volunteering' },
               ].map((item, i) => (
                 <motion.a
                   key={item.title}
@@ -93,7 +88,7 @@ export default function GrassrootsPage() {
                   href={mailto(item.subject)}
                   className="glass-scene group flex items-center gap-5 p-6 md:col-span-3"
                 >
-                  <Medallion icon={item.icon} color={item.color} />
+                  <MithilaIcon name={item.icon} />
                   <span className="flex-grow">
                     <span className={`${heading} mb-1 block text-[23px]`}>{item.title}</span>
                     <span className={`${body} block text-[16px]`}>{item.text}</span>
