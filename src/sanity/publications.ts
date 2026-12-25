@@ -48,6 +48,12 @@ export const getPublications = () =>
     `*[_type == "publication" && defined(slug.current)] | order(publishedAt desc) {${FIELDS}}`,
   );
 
+/** Just what the sitemap needs. */
+export const getPublicationDates = () =>
+  client.fetch<{ slug: string; updatedAt: string }[]>(
+    `*[_type == "publication" && defined(slug.current)] | order(publishedAt desc) {"slug": slug.current, "updatedAt": _updatedAt}`,
+  );
+
 /** Cached per request, so the page and its metadata share one fetch. */
 export const getPublication = cache((slug: string) =>
   client.fetch<PublicationWithContent | null>(
