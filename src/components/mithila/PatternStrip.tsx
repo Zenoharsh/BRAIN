@@ -3,7 +3,7 @@ export default function PatternStrip({
   tone = 'marigold',
   className = '',
 }: {
-  tone?: 'marigold' | 'pink';
+  tone?: 'marigold' | 'pink' | 'teal';
   className?: string;
 }) {
   return (

@@ -1,0 +1,159 @@
+.scene {
+  --water: 300px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #c9e9f1;
+}
+
+:global(.dark) .scene {
+  background: linear-gradient(#17103f, #4a2c6e);
+}
+
+.scene img {
+  max-width: none;
+  user-select: none;
+}
+
+/* Sun: rises from behind the water as the section scrolls into view */
+.sun {
+  position: absolute;
+  z-index: -5;
+  top: 20px;
+  right: -14px;
+  width: 190px;
+  height: 190px;
+}
+
+.sun img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+
+.rays {
+  animation: turn 60s linear infinite;
+}
+
+.bird {
+  position: absolute;
+  z-index: -4;
+  left: 0;
+  animation: fly 46s linear infinite;
+}
+
+.bird img {
+  width: 100%;
+  animation: flap 1.1s ease-in-out infinite alternate;
+}
+
+/* Water, back to front */
+.water {
+  position: absolute;
+  z-index: -3;
+  inset: auto 0 0;
+  height: var(--water);
+  background: #0b5e78;
+  border-top: 3px solid #1b1440;
+}
+
+.waves {
+  position: absolute;
+  inset: 14px -44px 0;
+  background-repeat: repeat;
+  animation: drift 7s linear infinite;
+}
+
+.waves + .waves {
+  animation-direction: reverse;
+  animation-duration: 11s;
+}
+
+.shallows {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: calc(var(--water) * 0.42);
+  background: #084a60;
+}
+
+.shallows::before {
+  content: '';
+  position: absolute;
+  inset: -19px -88px auto;
+  height: 20px;
+  background: url(/mithila/lake/wave-edge.svg) repeat-x;
+  animation: drift-wide 9s linear infinite;
+}
+
+/* Creatures and plants stand between the two waters */
+.reeds,
+.stork {
+  position: absolute;
+  z-index: -2;
+  transform-origin: 50% 100%;
+}
+
+.reeds {
+  bottom: calc(var(--water) * 0.4);
+  animation: sway 7s ease-in-out infinite alternate;
+}
+
+.stork {
+  bottom: calc(var(--water) * 0.4);
+  animation: sway 5s ease-in-out infinite alternate;
+}
+
+.stork img,
+.reeds img {
+  display: block;
+  width: 100%;
+}
+
+.lotus {
+  position: absolute;
+  z-index: 0;
+  animation: bob 5s ease-in-out infinite;
+}
+
+.storkLeft { left: 3%; width: 128px; }
+.storkRight { right: 3%; width: 152px; animation-delay: -2s; }
+.reedsLeft { left: -14px; width: 70px; }
+.reedsRight { right: -6px; width: 62px; animation-delay: -4s; }
+.lotusLeft { left: -20px; bottom: 34px; width: 150px; }
+.lotusRight { right: -16px; bottom: 22px; width: 140px; animation-delay: -1.7s; }
+.lotusGold { left: 42%; bottom: 58px; width: 92px; animation-delay: -3.1s; }
+
+/* Wide screens: the card sits in the middle with a stork on each side */
+@media (min-width: 80rem) {
+  .scene { --water: 330px; }
+  .sun { top: 50px; right: 13%; width: 250px; height: 250px; }
+  .storkLeft { left: 4%; width: 205px; }
+  .storkRight { right: 1.5%; width: 236px; }
+  .reedsLeft { left: 1%; width: 118px; }
+  .reedsRight { right: 0.5%; width: 96px; }
+  .lotusLeft { left: 12%; bottom: 26px; width: 230px; }
+  .lotusRight { right: 9%; bottom: 18px; width: 210px; }
+  .lotusGold { left: 46%; bottom: 16px; width: 130px; }
+}
+
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes fly {
+  from { transform: translateX(-12vw); }
+  to { transform: translateX(112vw) translateY(-40px); }
+}
+@keyframes flap { to { transform: scaleY(0.55); } }
+@keyframes drift { to { transform: translateX(44px); } }
+@keyframes drift-wide { to { transform: translateX(88px); } }
+@keyframes sway {
+  from { transform: rotate(-1.6deg); }
+  to { transform: rotate(1.6deg); }
+}
+@keyframes bob {
+  50% { transform: translateY(7px) rotate(1.2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene *,
+  .shallows::before { animation-play-state: paused !important; }
+}

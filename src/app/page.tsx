@@ -4,7 +4,9 @@ import React, { useRef, useState } from 'react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import JourneyButton from '@/components/home/JourneyButton';
+import YearBookFeature from '@/components/home/YearBookFeature';
 import FishWheel from '@/components/mithila/FishWheel';
+import LotusLake from '@/components/mithila/LotusLake';
 import PatternStrip from '@/components/mithila/PatternStrip';
 import { motion, useMotionValue, useScroll, useTransform } from 'framer-motion';
 import Link from 'next/link';
@@ -137,31 +139,33 @@ export default function HomePage() {
           <PatternStrip tone="pink" />
         </section>
 
-        {/* Mission Snippet */}
-        <section className="py-32 relative bg-transparent">
-          <div className="absolute inset-0 bg-primary/5 -skew-y-3 origin-top-left z-0" />
-          <div className="max-w-5xl mx-auto px-8 relative z-10">
+        {/* 3. Bihar Year Book */}
+        <YearBookFeature />
+        <PatternStrip tone="teal" />
+
+        {/* 4. Closing scene */}
+        <LotusLake>
+          <div className="relative z-10 mx-auto max-w-[720px] px-6 pt-28 pb-[340px] xl:flex xl:min-h-[820px] xl:items-center xl:px-0 xl:py-24">
             <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
-              className="glass-panel p-12 md:p-20 text-center border-t-4 border-t-primary !rounded-[2rem] shadow-2xl shadow-primary/5"
+              transition={{ duration: 0.7, ease: "easeOut" }}
+              className="glass-scene px-7 py-12 text-center md:px-14 md:py-16"
             >
-              <div className="w-20 h-20 mx-auto bg-primary/10 rounded-full flex items-center justify-center mb-8">
-                <span className="material-symbols-outlined text-primary text-4xl">hub</span>
-              </div>
-              <h2 className="font-heading text-[36px] font-bold text-on-surface mb-6">Connecting the Dots for Bihar</h2>
-              <p className="font-body-lg text-[18px] text-on-surface-variant leading-relaxed mb-10 max-w-3xl mx-auto">
+              <h2 className="font-display text-[36px] md:text-[48px] leading-[1.1] text-ink dark:text-cream mb-6 text-balance">
+                Connecting the Dots for Bihar
+              </h2>
+              <p className="text-[18px] leading-relaxed text-ink/90 dark:text-cream/90 mb-10">
                 The BRAIN Foundation serves as the ultimate connective platform. We bring together academic rigor, pragmatic policymaking, and dynamic grassroots communities to co-create sustainable, inclusive growth across the state.
               </p>
-              <Link href="/about">
-                <button className="px-10 py-4 rounded-full text-[16px] font-semibold text-primary border-2 border-primary hover:bg-primary hover:text-white transition-all duration-300 shadow-sm hover:shadow-md">
-                  Read Our Story
-                </button>
+              <Link href="/about" className="inline-block rounded-full bg-ink px-9 py-4 font-bold text-white transition-transform hover:-translate-y-0.5 dark:bg-marigold dark:text-ink">
+                Read Our Story
               </Link>
             </motion.div>
           </div>
-        </section>
+        </LotusLake>
+        <PatternStrip />
 
       </main>
 

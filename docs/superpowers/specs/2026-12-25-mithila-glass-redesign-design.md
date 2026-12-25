@@ -24,9 +24,9 @@ the Mithila art of the Bihar Year Book, while keeping some of the glass look.
 
 ## Steps
 1. Overall look (done)
-2. Top of Home: headline, one line on what BRAIN does, lighter video with a still image
-3. Flywheel: fish wheel, movement, phone layout
-4. Rest of Home: Year Book feature, closing scene
+2. (done) Top of Home: headline, one line on what BRAIN does, lighter video with a still image
+3. (done) Flywheel: fish wheel, movement, phone layout
+4. (done) Rest of Home: Year Book feature, closing scene
 5. Shared parts: menu, buttons, borders, footer, dark mode
 6. Grassroots, including the heading that overflows on phones and the bridge line over text
 7. Research and article pages, including the washed-out selected tab
