@@ -131,9 +131,9 @@ export default function Navigation() {
                     href={href}
                     isStatic={isStatic}
                     aria-current={isCurrent ? 'page' : undefined}
-                    className={`relative block whitespace-nowrap py-2 font-medium after:absolute after:inset-x-0 after:bottom-0.5 after:h-[3px] after:origin-left after:rounded-full after:bg-marigold after:transition-transform after:duration-300 ${
+                    className={`relative block whitespace-nowrap py-2 font-medium after:absolute after:inset-x-0 after:bottom-0.5 after:h-[3px] after:origin-left after:rounded-full after:transition-transform after:duration-300 ${
                       isCurrent ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'
-                    } ${ink}`}
+                    } ${isOverVideo ? 'after:bg-marigold' : 'after:bg-[#c8202f] dark:after:bg-marigold'} ${ink}`}
                   >
                     {label}
                   </NavLink>
@@ -158,7 +158,7 @@ export default function Navigation() {
             )}
             {/* Hidden by a wrapper: the button style sets its own display */}
             <div className="hidden md:block">
-              <a href={mailto('Partnership enquiry')} className="btn-marigold py-2.5 px-6 text-[15px]">Partner</a>
+              <a href={mailto('Partnership enquiry')} className={`btn-marigold border-2 py-2 px-6 text-[15px] ${isOverVideo ? 'border-marigold' : 'border-ink dark:border-marigold'}`}>Partner</a>
             </div>
 
             {/* Mobile Hamburger Button */}

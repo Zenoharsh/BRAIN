@@ -1,36 +1,25 @@
-"use client";
+import type { Metadata } from 'next';
+import ComingSoon from '@/components/ComingSoon';
+import FlyingBirds from '@/components/mithila/FlyingBirds';
 
-import React from 'react';
-import Navigation from '@/components/Navigation';
-import Footer from '@/components/Footer';
-import { motion } from 'framer-motion';
+const title = 'Know Bihar Heritage Tours | BRAIN Foundation';
+const description = 'Tours that connect academic knowledge of Bihar with real-world context. Coming soon.';
+
+export const metadata: Metadata = { title, description, openGraph: { title, description } };
 
 export default function HeritageToursPage() {
   return (
-    <>
-      <Navigation />
-      <main className="min-h-screen pt-12 pb-24 flex items-center justify-center">
-        <div className="max-w-3xl mx-auto px-8 w-full">
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8 }}
-            className="glass-panel p-16 text-center border-t-8 border-t-on-secondary-container"
-          >
-            <div className="w-20 h-20 bg-on-secondary-container/10 text-on-secondary-container dark:text-secondary-fixed rounded-full flex items-center justify-center mx-auto mb-6">
-              <span className="material-symbols-outlined text-4xl">hub</span>
-            </div>
-            <h1 className="font-h1 text-[40px] font-bold text-on-surface mb-4">Know Bihar Heritage Tours</h1>
-            <p className="font-body-lg text-[18px] text-on-surface-variant mb-8">
-              Moving beyond commercial tourism to connect academic knowledge with real-world context. This section is currently under development.
-            </p>
-            <div className="inline-flex items-center gap-2 px-6 py-3 bg-surface-dim text-on-surface-variant font-medium rounded-full shadow-inner">
-              <span className="material-symbols-outlined text-xl">construction</span> Coming Soon
-            </div>
-          </motion.div>
-        </div>
-      </main>
-      <Footer />
-    </>
+    <ComingSoon
+      title="Know Bihar Heritage Tours"
+      sky="bg-[#a8d45a] dark:bg-gradient-to-b dark:from-[#17103f] dark:to-[#2f5a3a]"
+      scene={
+        <>
+          <FlyingBirds />
+          <img src="/yearbook-2026/img/may-1.svg" alt="" className="absolute bottom-0 left-1/2 w-[max(100%,620px)] max-w-none -translate-x-1/2" />
+        </>
+      }
+    >
+      Moving beyond commercial tourism to connect academic knowledge with real-world context. This section is currently under development.
+    </ComingSoon>
   );
 }

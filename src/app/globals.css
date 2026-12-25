@@ -177,6 +177,15 @@
     animation: perch 5s ease-in-out infinite;
   }
 
+  .hang {
+    transform-origin: 50% 0;
+    animation: hang 4.5s ease-in-out infinite alternate;
+  }
+
+  .turn-slow {
+    animation: turn-slow 90s linear infinite;
+  }
+
   .breeze {
     transform-origin: 50% 0;
     animation: breeze 6s ease-in-out infinite alternate;
@@ -328,6 +337,21 @@
   }
 }
 
+@keyframes hang {
+  from {
+    transform: rotate(-1.4deg);
+  }
+  to {
+    transform: rotate(1.4deg);
+  }
+}
+
+@keyframes turn-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @keyframes strip-drift {
   to {
     transform: translateX(calc(var(--strip, 34px) * -794 / 30 / 21));
@@ -352,6 +376,8 @@
 @media (prefers-reduced-motion: reduce) {
   .perch,
   .breeze,
+  .hang,
+  .turn-slow,
   .pattern-strip > div,
   .fish,
   .float-slow {

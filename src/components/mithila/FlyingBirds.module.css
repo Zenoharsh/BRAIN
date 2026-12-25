@@ -1,0 +1,23 @@
+.bird {
+  position: absolute;
+  left: 0;
+  animation: fly 46s linear infinite;
+}
+
+.bird img {
+  width: 100%;
+  max-width: none;
+  animation: flap 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes fly {
+  from { transform: translateX(-12vw); }
+  to { transform: translateX(112vw) translateY(-40px); }
+}
+
+@keyframes flap { to { transform: scaleY(0.55); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bird,
+  .bird img { animation-play-state: paused; }
+}

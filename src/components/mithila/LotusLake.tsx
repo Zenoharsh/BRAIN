@@ -2,16 +2,10 @@
 
 import { useRef, type ReactNode } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import FlyingBirds from './FlyingBirds';
 import styles from './LotusLake.module.css';
 
 const ART = '/mithila/lake';
-
-// Negative delays start each bird partway across the sky
-const BIRDS = [
-  { top: 60, width: 54, delay: -14 },
-  { top: 112, width: 36, delay: -17 },
-  { top: 84, width: 30, delay: -36 },
-];
 
 const Art = ({ name, className }: { name: string; className: string }) => (
   <div className={className}>
@@ -33,11 +27,9 @@ export default function LotusLake({ children }: { children: ReactNode }) {
           <img src={`${ART}/sun-rays.svg`} alt="" className={styles.rays} />
           <img src={`${ART}/sun-disc.svg`} alt="" />
         </motion.div>
-        {BIRDS.map((bird) => (
-          <div key={bird.top} className={styles.bird} style={{ top: bird.top, width: bird.width, animationDelay: `${bird.delay}s` }}>
-            <img src={`${ART}/bird.svg`} alt="" />
-          </div>
-        ))}
+        <div className={styles.birds}>
+          <FlyingBirds />
+        </div>
         <div className={styles.water}>
           <div className={styles.waves} style={{ backgroundImage: `url(${ART}/waves-a.svg)` }} />
           <div className={styles.waves} style={{ backgroundImage: `url(${ART}/waves-b.svg)` }} />

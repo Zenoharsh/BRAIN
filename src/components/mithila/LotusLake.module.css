@@ -35,16 +35,10 @@
   animation: turn 60s linear infinite;
 }
 
-.bird {
+.birds {
   position: absolute;
   z-index: -4;
-  left: 0;
-  animation: fly 46s linear infinite;
-}
-
-.bird img {
-  width: 100%;
-  animation: flap 1.1s ease-in-out infinite alternate;
+  inset: 0;
 }
 
 /* Water, back to front */
@@ -138,11 +132,6 @@
 }
 
 @keyframes turn { to { transform: rotate(360deg); } }
-@keyframes fly {
-  from { transform: translateX(-12vw); }
-  to { transform: translateX(112vw) translateY(-40px); }
-}
-@keyframes flap { to { transform: scaleY(0.55); } }
 @keyframes drift { to { transform: translateX(44px); } }
 @keyframes drift-wide { to { transform: translateX(88px); } }
 @keyframes sway {

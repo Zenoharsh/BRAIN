@@ -3,7 +3,6 @@ import { DM_Sans, Outfit, Rozha_One } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import SmoothScroll from "@/components/SmoothScroll";
-import SiteBackground from "@/components/SiteBackground";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -50,9 +49,6 @@ export default function RootLayout({
       </head>
       <body className="bg-gradient-to-b from-cream to-[#fffaf0] dark:from-night dark:to-ink min-h-screen bg-fixed flex flex-col font-sans text-on-surface dark:text-white antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          {/* Experimental Background Element */}
-          <SiteBackground />
-          
           <div className="relative z-0">
             <SmoothScroll>
               {children}

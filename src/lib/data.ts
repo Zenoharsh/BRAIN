@@ -41,12 +41,13 @@ Our work spans across multiple sectors, including governance, education, healthc
       "Foster partnerships between academia, government, civil society and communities.",
       "Create platforms for dialogue, collaboration and social impact."
     ],
+    // Shown on the About page. `position` keeps the face in view when the photo is cropped.
     coreCircle: [
-      { name: "Madhusudan Kumar", role: "Operations & Programme Steward" },
-      { name: "Anand Raj", role: "Research & Knowledge Steward" },
-      { name: "Bhanupriya Anand", role: "Legal & Compliance Steward" },
-      { name: "Harsh Kumar", role: "Digital Outreach & Media Steward" }
-    ] as { name: string; role: string }[],
+      { name: "Madhusudan Kumar", role: "Operations", image: "/team/madhusudan.jpeg", position: "50% 30%" },
+      { name: "Anand Raj", role: "Research", image: "/team/anand.jpeg", position: "50% 40%" },
+      { name: "Bhanupriya Anand", role: "Policy Brief", image: "/team/bhanupriya.jpeg", position: "53% 30%" },
+      { name: "Harsh Raj", role: "Web developer", image: "/team/harsh.jpg", position: "50% 22%", zoom: 1.15 },
+    ] as { name: string; role: string; image: string; position: string; zoom?: number }[],
     corporateInfo: {
       registeredOffice: "Bihar Rejuvenation and Innovation Network (BRAIN) Foundation\n39, Bardokhar, Halsi, Konag\nLakhisarai – 811311\nBihar, India",
       email: "brainfoundationbihar@gmail.com",
@@ -55,7 +56,7 @@ Our work spans across multiple sectors, including governance, education, healthc
       incorporationDate: "17 June 2026",
       cin: "U88900BR2026NPL085681",
       pan: "AAOCB8428Q",
-      scopeOfOperations: "Pan India."
+      scopeOfOperations: "Pan India"
     }
   },
   strategy: {
