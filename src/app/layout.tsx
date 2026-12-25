@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { DM_Sans, Outfit } from "next/font/google";
+import { DM_Sans, Outfit, Rozha_One } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import SmoothScroll from "@/components/SmoothScroll";
-import SiteBackground from "@/components/SiteBackground";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -12,6 +11,12 @@ const dmSans = DM_Sans({
 
 const outfit = Outfit({
   variable: "--font-outfit",
+  subsets: ["latin"],
+});
+
+const rozha = Rozha_One({
+  variable: "--font-rozha",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -29,7 +34,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${dmSans.variable} ${outfit.variable} antialiased scroll-smooth font-sans`}
+      className={`${dmSans.variable} ${outfit.variable} ${rozha.variable} antialiased scroll-smooth font-sans`}
     >
       <head>
         <link
@@ -42,11 +47,8 @@ export default function RootLayout({
           }
         `}</style>
       </head>
-      <body className="bg-gradient-to-b from-[#f6faff] to-[#ffffff] dark:from-[#090b0d] dark:to-[#11151a] min-h-screen bg-fixed flex flex-col font-sans text-on-surface dark:text-white antialiased">
+      <body className="bg-gradient-to-b from-cream to-[#fffaf0] dark:from-night dark:to-ink min-h-screen bg-fixed flex flex-col font-sans text-on-surface dark:text-white antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          {/* Experimental Background Element */}
-          <SiteBackground />
-          
           <div className="relative z-0">
             <SmoothScroll>
               {children}

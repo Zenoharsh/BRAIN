@@ -1,28 +1,26 @@
-import React from 'react';
+import type { Metadata } from 'next';
+import { PHASE_PRODUCTION_BUILD } from 'next/constants';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
-import ResearchGrid, { type Publication } from '@/components/ResearchGrid';
-import { PHASE_PRODUCTION_BUILD } from 'next/constants';
-import { client } from '@/sanity/lib/client';
+import SparrowVine from '@/components/mithila/SparrowVine';
+import ResearchGrid from '@/components/research/ResearchGrid';
+import { getPublications, type Publication } from '@/sanity/publications';
 
-export const revalidate = 60; // optionally revalidate every 60 seconds
+export const revalidate = 60;
+
+const description =
+  'Data-driven profiles, policy notes and in-depth studies on Bihar from the BRAIN Foundation.';
+
+export const metadata: Metadata = {
+  title: 'Research & Publications | BRAIN Foundation',
+  description,
+  openGraph: { title: 'Research & Publications | BRAIN Foundation', description },
+};
 
 export default async function ResearchPage() {
-  // Fetch publications from Sanity
-  const query = `*[_type == "publication"] | order(publishedAt desc) {
-    _id,
-    title,
-    slug,
-    category,
-    author,
-    publishedAt,
-    excerpt,
-    tags
-  }`;
-  
   let publications: Publication[] | null = null;
   try {
-    publications = await client.fetch<Publication[]>(query);
+    publications = await getPublications();
   } catch (error) {
     // A Sanity outage must not fail the whole deploy; the page refills on the
     // next revalidation. On the live site, rethrow so Next.js keeps serving the
@@ -32,39 +30,33 @@ export default async function ResearchPage() {
   }
 
   return (
-    <div className="relative min-h-screen flex flex-col overflow-hidden">
-      {/* Ambient Background Glow */}
-      <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-primary/10 blur-[120px] rounded-full pointer-events-none z-0" />
-      
+    <div className="relative flex min-h-screen flex-col bg-cream dark:bg-night">
       <Navigation />
 
-      <main className="flex-grow pt-24 pb-32 relative z-10">
-        <div className="max-w-7xl mx-auto px-8">
-          
-          {/* Hero Section */}
-          <div className="text-center mb-16 max-w-3xl mx-auto">
-            <h1 className="font-h1 text-[56px] leading-tight font-extrabold text-on-surface mb-6 tracking-tight">
-              Research & <span className="text-primary">Publications</span>
-            </h1>
-            <p className="font-body-md text-[18px] text-on-surface-variant leading-relaxed">
+      <main className="flex-grow">
+        <header className="relative overflow-hidden bg-[#f7a8be] dark:bg-[#4a1d45]">
+          <div className="relative z-10 mx-auto max-w-5xl px-6 pt-32 text-center">
+            <h1 className="mb-5 text-[clamp(38px,10vw,72px)] leading-[1.04] text-ink dark:text-cream">Research &amp; Publications</h1>
+            <p className="mx-auto max-w-3xl text-[18px] leading-relaxed text-ink dark:text-cream">
               Explore our data-driven profiles, actionable policy notes, and in-depth studies aimed at bridging the gap between rigorous research and grassroots reality in Bihar.
             </p>
           </div>
+          <SparrowVine className="left-1/2 -ml-[max(50vw,360px)] w-[max(100vw,720px)] -mt-2 xl:-mt-6" />
+          <div aria-hidden="true" className="h-[88px] bg-[url(/mithila/garland/flowers.svg)] bg-[position:50%_0] bg-repeat-x" />
+        </header>
 
+        <div className="mx-auto max-w-7xl px-6 pb-28 md:px-8">
           {publications ? (
-            <ResearchGrid initialPublications={publications} />
+            <ResearchGrid publications={publications} />
           ) : (
-            <p className="text-center py-20 text-on-surface-variant text-lg">
+            <p className="py-24 text-center text-lg text-ink dark:text-cream">
               Publications are temporarily unavailable. Please check back in a few minutes.
             </p>
           )}
-
         </div>
       </main>
-      
-      <div className="z-10 relative mt-auto">
-        <Footer />
-      </div>
+
+      <Footer />
     </div>
   );
 }

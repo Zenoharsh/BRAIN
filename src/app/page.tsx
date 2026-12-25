@@ -1,264 +1,170 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useRef, useState } from 'react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
-import { motion, Variants, useScroll, useTransform, useSpring } from 'framer-motion';
+import JourneyButton from '@/components/home/JourneyButton';
+import YearBookFeature from '@/components/home/YearBookFeature';
+import FishWheel from '@/components/mithila/FishWheel';
+import LotusLake from '@/components/mithila/LotusLake';
+import PatternStrip from '@/components/mithila/PatternStrip';
+import { motion, useMotionValue, useScroll, useTransform } from 'framer-motion';
 import Link from 'next/link';
 import { CMS_DATA } from '@/lib/data';
 
+const PILLARS = [
+  { href: '/research', icon: 'biotech', color: 'bg-[#1d6fa5]' },
+  { href: '/grassroots', icon: 'nature_people', color: 'bg-[#1f7a4c]' },
+  { href: '/bihar-mart', icon: 'storefront', color: 'bg-[#c2316a]' },
+  { href: '/heritage-tours', icon: 'account_balance', color: 'bg-[#c8202f]' },
+];
+
 export default function HomePage() {
   const { scrollY } = useScroll();
+  const heroOpacity = useTransform(scrollY, [0, 400], [1, 0]);
 
-  // Add physics/inertia to the scroll value so the animation feels buttery smooth and "resistant"
-  const smoothScrollY = useSpring(scrollY, {
-    stiffness: 80,
-    damping: 20,
-    mass: 0.5,
-    restDelta: 0.001
-  });
-
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth < 768);
-    handleResize(); // Check immediately on mount
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  // Button Morphing (0 to 600px of absolute scroll on desktop, 900px on mobile for longer journey)
-  const scrollEnd = isMobile ? 900 : 600;
-  const btnWidth = useTransform(smoothScrollY, [0, scrollEnd], [isMobile ? "220px" : "250px", "96px"]);
-  const btnHeight = useTransform(smoothScrollY, [0, scrollEnd], ["56px", "96px"]);
-  const btnBorderRadius = useTransform(smoothScrollY, [0, scrollEnd], ["28px", "48px"]);
-
-  // Parallax drop: push the button down the screen so it meets the Flywheel sooner.
-  // On mobile, the grid stacks into 1 column, shifting the ring center much lower, so we need a larger drop distance.
-  const btnY = useTransform(smoothScrollY, [0, scrollEnd], [0, isMobile ? 540 : 307]);
-
-  // The button text fades out
-  const textOpacity = useTransform(smoothScrollY, [0, 300], [1, 0]);
-
-  // The BRAIN hub text fades in inside the button
-  const hubTextOpacity = useTransform(smoothScrollY, [300, 600], [0, 1]);
-
-  // Hero text fades out naturally as we scroll
-  const heroOpacity = useTransform(smoothScrollY, [0, 400], [1, 0]);
-
-  const nodeVariants: Variants = {
-    hidden: { opacity: 0, scale: 0.9, y: 20 },
-    visible: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.7, type: "spring", bounce: 0.4 } }
-  };
-
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.15, delayChildren: 0.2 }
-    }
-  };
+  const trackRef = useRef<HTMLElement>(null);
+  const startRef = useRef<HTMLDivElement>(null);
+  const wheelRef = useRef<HTMLDivElement>(null);
+  const [journeyReady, setJourneyReady] = useState(false);
+  const boost = useMotionValue(0);
 
   return (
     <div className="relative min-h-screen flex flex-col">
 
       <Navigation />
 
-      <main className="flex-grow relative">
+      <main ref={trackRef} className="flex-grow relative">
 
-        {/* THE CINEMATIC PAYLOAD TRACK */}
-        {/* This track spans from the Hero down exactly to the center of the Flywheel rings. */}
-        <div className={`absolute top-[65vh] left-0 right-0 pointer-events-none z-50 ${isMobile ? 'h-[calc(35vh+650px)]' : 'h-[calc(35vh+444px)]'}`}>
-          {/* The sticky wrapper catches the button at 50vh and locks it in the center of the viewport */}
-          <div className="sticky top-[50vh] flex justify-center items-center pointer-events-auto">
-            <motion.button
-              style={{
-                width: btnWidth,
-                height: btnHeight,
-                borderRadius: btnBorderRadius,
-                y: btnY,
-              }}
-              className="relative flex items-center justify-center bg-gradient-to-br from-[#0059bb] to-[#006875] shadow-[0_0_40px_rgba(0,89,187,0.4)] transition-colors cursor-pointer border border-white/20 overflow-hidden group"
-              onClick={() => {
-                window.scrollBy({ top: window.innerHeight * 0.8, behavior: 'smooth' });
-              }}
-            >
-              {/* Original Button Text */}
-              <motion.span
-                className="absolute whitespace-nowrap font-bold text-white text-[18px] tracking-wide"
-                style={{ opacity: textOpacity }}
-              >
-                Explore Our Pillars
-              </motion.span>
+        <JourneyButton
+          trackRef={trackRef}
+          startRef={startRef}
+          wheelRef={wheelRef}
+          onSpin={() => boost.set(0.45)}
+          onReady={() => setJourneyReady(true)}
+        />
 
-              {/* The Hub Text that appears once it becomes the Flywheel center */}
-              <motion.div
-                className="absolute inset-0 flex flex-col items-center justify-center"
-                style={{ opacity: hubTextOpacity }}
-              >
-                <span className="font-heading text-[22px] font-extrabold text-white mb-0 leading-none">BRAIN</span>
-              </motion.div>
-            </motion.button>
-          </div>
-        </div>
-
-        {/* 1. Cinematic Hero Section (Normal Scroll Flow) */}
-        <section className="relative h-screen min-h-[700px] w-full flex flex-col items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-            <video autoPlay loop muted playsInline preload="auto" className="absolute inset-0 w-full h-full object-cover transform-gpu will-change-transform" src="/hero-bg.mp4" />
-            {/* Dark overlay for white text contrast */}
-            <div className="absolute inset-0 bg-black/30 z-10" />
-            {/* Bottom gradient fade into the next section */}
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent from-0% via-transparent via-80% to-background/10 to-100% z-10" />
+        {/* 1. Hero */}
+        <section className="relative h-screen min-h-[560px] w-full flex flex-col items-center justify-center overflow-hidden bg-[#26332b]">
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            <video autoPlay loop muted playsInline poster="/hero-poster.jpg" className="absolute inset-0 w-full h-full object-cover">
+              <source src="/hero-bg-720.mp4" type="video/mp4" media="(max-width: 768px)" />
+              <source src="/hero-bg.mp4" type="video/mp4" />
+            </video>
+            {/* Darker behind the menu and headline, clearer over the fields */}
+            <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/40 to-black/25" />
           </div>
 
-          {/* Hero Content */}
-          <motion.div
-            className="relative z-20 text-center px-6 md:px-8 max-w-5xl mx-auto -mt-32"
-            style={{ opacity: heroOpacity }}
-          >
-            <h1 className="font-heading text-[42px] sm:text-[56px] md:text-[84px] leading-tight font-extrabold text-white tracking-tight drop-shadow-lg mb-6">
-              Bihar <span className="text-primary-fixed-dim">Rejuvenation</span> &<br className="hidden md:block" /> Innovation Network
+          <motion.div className="relative text-center px-6 md:px-8 max-w-5xl mx-auto" style={{ opacity: heroOpacity }}>
+            <h1 className="font-display text-[42px] sm:text-[60px] md:text-[84px] leading-[1.08] text-white drop-shadow-lg mb-6 text-balance">
+              Bihar <span className="text-marigold">Rejuvenation</span> &<br className="hidden md:block" /> Innovation Network
             </h1>
+            <p className="text-[18px] md:text-[22px] font-medium text-white drop-shadow max-w-2xl mx-auto text-balance">
+              Building a knowledge-driven future for Bihar.
+            </p>
           </motion.div>
+          {/* The travelling button starts here. Until it is ready, a plain link takes its place. */}
+          <div ref={startRef} className="relative mt-10 h-14 w-[250px] shrink-0">
+            {!journeyReady && (
+              <a href="#pillars" className="flex h-full items-center justify-center rounded-full bg-marigold text-[18px] font-bold text-ink">
+                Explore Our Pillars
+              </a>
+            )}
+          </div>
         </section>
 
-        {/* 2. Knowledge-to-Impact Flywheel Section (Normal Scroll Flow) */}
-        <section className="relative min-h-[120vh] py-32 overflow-hidden bg-transparent">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[300px] bg-gradient-to-b from-[#001a41] to-transparent pointer-events-none z-0 opacity-10" />
+        {/* 2. Knowledge-to-Impact Flywheel */}
+        <section id="pillars" className="relative overflow-hidden bg-cream dark:bg-night">
+          <PatternStrip />
 
-          <div className="max-w-7xl mx-auto px-8 relative z-10 pt-40">
-            <div className="text-center mb-10">
-              <motion.h2
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-10%" }}
-                transition={{ duration: 0.8, ease: "easeOut" }}
-                className="font-heading text-[36px] md:text-[42px] font-bold text-on-surface mb-6"
-              >
-                The Knowledge-to-Impact Flywheel
-              </motion.h2>
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-10%" }}
-                transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
-                className="font-body-md text-[18px] text-on-surface-variant max-w-2xl mx-auto leading-relaxed"
-              >
-                Our ecosystem thrives on a continuous cycle of research, capacity building, and enterprise integration.
-              </motion.p>
-            </div>
-
-            {/* Flywheel Interactive UI */}
+          <div className="max-w-7xl mx-auto px-6 md:px-8 pt-20 md:pt-28 pb-24 md:pb-32">
+            {/* z-30 keeps the text above the travelling button as they cross */}
             <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-20%" }}
-              className="relative w-full max-w-[900px] mx-auto flex items-center justify-center min-h-[400px] mb-32"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-10%" }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              className="relative z-30 pointer-events-none text-center mb-14"
             >
-              {/* Orbital Rings Container (Forced Perfect Square to prevent elliptical pulsating) */}
-              <div
-                className="absolute m-auto pointer-events-none flex items-center justify-center z-0"
-                style={{ width: "min(95vw, 400px)", height: "min(95vw, 400px)" }}
-              >
-                <motion.div
-                  animate={{ rotate: [0, 360] }}
-                  transition={{ repeat: Infinity, duration: 60, ease: "linear" }}
-                  className="absolute inset-0 md:inset-6 rounded-full border-[2px] border-secondary/40 border-dashed border-t-transparent border-b-transparent"
-                />
-                <motion.div
-                  animate={{ rotate: [360, 0] }}
-                  transition={{ repeat: Infinity, duration: 40, ease: "linear" }}
-                  className="absolute inset-8 md:inset-12 rounded-full border-[6px] border-primary/30 border-dashed border-l-transparent border-r-transparent"
-                />
+              <h2 className="font-display text-[36px] md:text-[54px] leading-[1.1] text-ink dark:text-cream mb-5 text-balance">
+                The Knowledge-to-Impact Flywheel
+              </h2>
+              <p className="text-[18px] text-ink/80 dark:text-cream/80 max-w-2xl mx-auto leading-relaxed">
+                Our ecosystem thrives on a continuous cycle of research, capacity building, and enterprise integration.
+              </p>
+            </motion.div>
+
+            {/* Phone: wheel, then cards overlapping its lower edge. Wider: a card on each corner of the wheel. */}
+            <div className="relative mx-auto max-w-[1000px] [--wheel:min(88vw,400px)] sm:[--wheel:500px] lg:[--wheel:680px] sm:h-[760px] lg:h-[720px]">
+              <div ref={wheelRef} className="mx-auto w-[var(--wheel)] sm:absolute sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2">
+                <FishWheel boost={boost} className="w-full drop-shadow-[0_20px_40px_rgba(27,20,64,0.25)]" />
               </div>
 
-              {/* The sticky button from above perfectly lands exactly in the center of these rings! */}
-
-              {/* Nodes Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-x-[120px] md:gap-y-8 relative z-20 w-full group/flywheel">
+              <div className="relative z-30 pointer-events-none grid grid-cols-1 gap-5 -mt-8 sm:mt-0 sm:h-full sm:grid-cols-2 sm:content-between sm:justify-between">
                 {CMS_DATA.strategy.pillars.map((pillar, index) => {
-                  const links = ["/research", "/grassroots", "/bihar-mart", "/heritage-tours"];
-                  const icons = ["biotech", "nature_people", "storefront", "account_balance"];
-                  const styleMap = [
-                    { border: "border-primary", bg: "bg-primary/10", text: "text-primary", hoverBg: "group-hover:bg-primary", shadow: "hover:shadow-primary/20" },
-                    { border: "border-secondary", bg: "bg-secondary/10", text: "text-secondary", hoverBg: "group-hover:bg-secondary", shadow: "hover:shadow-secondary/20" },
-                    { border: "border-tertiary", bg: "bg-tertiary/10", text: "text-tertiary", hoverBg: "group-hover:bg-tertiary", shadow: "hover:shadow-tertiary/20" },
-                    { border: "border-error", bg: "bg-error/10", text: "text-error", hoverBg: "group-hover:bg-error", shadow: "hover:shadow-error/20" }
-                  ];
-                  const style = styleMap[index];
-                  const shortName = pillar.name.split('(')[0].trim();
-                  
-                  // On mobile, the cards stack into 1 column. 
-                  // We add a massive top margin to the 3rd card to carve out an empty space in the exact center of the list 
-                  // so the BRAIN button and orbital rings don't overlap the cards!
-                  const mobileMargin = index === 2 ? "max-sm:mt-[220px]" : "";
-
+                  const { href, icon, color } = PILLARS[index];
                   return (
-                    <motion.div variants={nodeVariants} key={pillar.id} className={`relative z-10 w-full max-w-[240px] mx-auto transition-all duration-500 group-hover/flywheel:opacity-30 hover:!opacity-100 hover:z-40 ${mobileMargin}`}>
-                      {/* Outer wrapper handles continuous floating to prevent transform conflicts */}
+                    <div
+                      key={pillar.id}
+                      className={`float-slow pointer-events-auto w-full max-w-[340px] mx-auto sm:mx-0 sm:max-w-[230px] lg:max-w-[260px] ${index % 2 ? 'sm:justify-self-end' : ''}`}
+                      style={{ animationDelay: `${-2 * index}s` }}
+                    >
                       <motion.div
-                        animate={{ y: [0, -12, 0] }}
-                        transition={{ repeat: Infinity, duration: 8, ease: "easeInOut" }}
-                        className="h-full"
+                        initial={{ opacity: 0, y: 24 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: "-10%" }}
+                        transition={{ duration: 0.6, delay: 0.1 * index }}
+                        whileHover={{ y: -8, scale: 1.03, transition: { type: "spring", stiffness: 400, damping: 20 } }}
+                        className="glass-scene h-full"
                       >
-                        {/* Inner wrapper handles interactive hover scaling & hardware acceleration */}
-                        <motion.div
-                          whileHover={{
-                            scale: 1.05,
-                            y: -10,
-                            transition: { type: "spring", stiffness: 600, damping: 20 }
-                          }}
-                          style={{ willChange: "transform" }}
-                          className="h-full transform-gpu"
-                        >
-                          <Link href={links[index]} className="block h-full">
-                            <div className={`glass-panel p-6 rounded-[24px] bg-white dark:bg-black/80 cursor-pointer shadow-lg transition-all duration-300 hover:shadow-2xl hover:shadow-primary/10 group h-full flex flex-col`}>
-                              <div className={`w-12 h-12 rounded-full ${style.bg} flex items-center justify-center mb-4 ${style.text} group-hover:scale-110 ${style.hoverBg} group-hover:text-white transition-all`}>
-                                <span className="material-symbols-outlined">{icons[index]}</span>
-                              </div>
-                              <h3 className="font-heading text-lg font-bold text-on-surface mb-2 leading-tight">{shortName}</h3>
-                              <p className="text-[13px] leading-relaxed text-on-surface-variant flex-grow line-clamp-3">
-                                <span className="font-semibold text-on-surface">{pillar.items[0]?.title}:</span> {pillar.items[0]?.description}
-                              </p>
-                            </div>
-                          </Link>
-                        </motion.div>
+                        <Link href={href} className="flex h-full flex-col p-6">
+                          <span className={`mb-4 flex h-12 w-12 items-center justify-center rounded-full border-2 border-ink text-white ${color}`}>
+                            <span className="material-symbols-outlined" aria-hidden="true">{icon}</span>
+                          </span>
+                          <h3 className="font-display text-[22px] leading-tight text-ink dark:text-cream mb-2">
+                            {pillar.name.split('(')[0].trim()}
+                          </h3>
+                          <p className="text-[14px] leading-relaxed text-ink/85 dark:text-cream/85 line-clamp-3">
+                            <span className="font-semibold">{pillar.items[0]?.title}:</span> {pillar.items[0]?.description}
+                          </p>
+                        </Link>
                       </motion.div>
-                    </motion.div>
-                  )
+                    </div>
+                  );
                 })}
               </div>
-            </motion.div>
+            </div>
           </div>
+
+          <PatternStrip tone="pink" />
         </section>
 
-        {/* Mission Snippet */}
-        <section className="py-32 relative bg-transparent mt-32">
-          <div className="absolute inset-0 bg-primary/5 -skew-y-3 origin-top-left z-0" />
-          <div className="max-w-5xl mx-auto px-8 relative z-10">
+        {/* 3. Bihar Year Book */}
+        <YearBookFeature />
+        <PatternStrip tone="teal" />
+
+        {/* 4. Closing scene */}
+        <LotusLake>
+          <div className="relative z-10 mx-auto max-w-[720px] px-6 pt-28 pb-[340px] xl:flex xl:min-h-[820px] xl:items-center xl:px-0 xl:py-24">
             <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
-              className="glass-panel p-12 md:p-20 text-center border-t-4 border-t-primary !rounded-[2rem] shadow-2xl shadow-primary/5"
+              transition={{ duration: 0.7, ease: "easeOut" }}
+              className="glass-scene px-7 py-12 text-center md:px-14 md:py-16"
             >
-              <div className="w-20 h-20 mx-auto bg-primary/10 rounded-full flex items-center justify-center mb-8">
-                <span className="material-symbols-outlined text-primary text-4xl">hub</span>
-              </div>
-              <h2 className="font-heading text-[36px] font-bold text-on-surface mb-6">Connecting the Dots for Bihar</h2>
-              <p className="font-body-lg text-[18px] text-on-surface-variant leading-relaxed mb-10 max-w-3xl mx-auto">
+              <h2 className="font-display text-[36px] md:text-[48px] leading-[1.1] text-ink dark:text-cream mb-6 text-balance">
+                Connecting the Dots for Bihar
+              </h2>
+              <p className="text-[18px] leading-relaxed text-ink/90 dark:text-cream/90 mb-10">
                 The BRAIN Foundation serves as the ultimate connective platform. We bring together academic rigor, pragmatic policymaking, and dynamic grassroots communities to co-create sustainable, inclusive growth across the state.
               </p>
-              <Link href="/about">
-                <button className="px-10 py-4 rounded-full text-[16px] font-semibold text-primary border-2 border-primary hover:bg-primary hover:text-white transition-all duration-300 shadow-sm hover:shadow-md">
-                  Read Our Story
-                </button>
+              <Link href="/about" className="btn-ink px-9 py-4">
+                Read Our Story
               </Link>
             </motion.div>
           </div>
-        </section>
+        </LotusLake>
 
       </main>
 

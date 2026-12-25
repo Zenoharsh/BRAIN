@@ -4,22 +4,22 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --color-background: #f6faff;
-  --color-surface: #f6faff;
-  --background-gradient: linear-gradient(180deg, #f6faff 0%, #ffffff 100%);
+  --color-background: #fffaf0;
+  --color-surface: #fffaf0;
+  --background-gradient: linear-gradient(180deg, #fdf3dc 0%, #fffaf0 100%);
 }
 
 .dark {
-  --color-background: #090b0d;
-  /* Ultra-deep midnight base */
+  --color-background: #130d2c;
+  /* Deep night base, shared with the Mithila scenes */
   --color-on-surface: #f3f4f6;
   /* Force off-white for headers */
-  --color-on-surface-variant: #9ca3af;
-  /* Force legible gray for descriptions */
-  --color-surface: #171717;
-  --color-surface-dim: #232a31;
-  --color-surface-container: #1c2228;
-  --background-gradient: linear-gradient(180deg, #090b0d 0%, #11151a 100%);
+  --color-on-surface-variant: #b9b3cf;
+  /* Soft lilac grey for descriptions */
+  --color-surface: #1c1540;
+  --color-surface-dim: #2c2358;
+  --color-surface-container: #241a4d;
+  --background-gradient: linear-gradient(180deg, #130d2c 0%, #1b1440 100%);
   /* High-fidelity ambient gradient transition */
 
   /* Lighter brand colours for text only; backgrounds and borders keep the originals */
@@ -46,7 +46,7 @@
   --color-tertiary-container: #67758f;
   --color-on-secondary-container: #00616d;
   --color-surface-container-highest: #dbe4ed;
-  --color-on-surface: #141d23;
+  --color-on-surface: #1b1440;
   --color-on-background: #141d23;
   --color-tertiary-fixed: #d6e3ff;
   --color-secondary-fixed: #9cf0ff;
@@ -66,13 +66,13 @@
   --color-secondary: #006875;
   --color-surface-tint: #005bc0;
   --color-on-secondary-fixed-variant: #004f58;
-  --color-surface: #f6faff;
+  --color-surface: #fffaf0;
   --color-on-tertiary: #ffffff;
-  --color-background: #f6faff;
+  --color-background: #fffaf0;
   --color-on-primary-container: #fefcff;
   --color-surface-container-low: #ecf5fe;
   --color-on-tertiary-fixed: #0d1c32;
-  --color-on-surface-variant: #414754;
+  --color-on-surface-variant: #46405f;
   --color-outline-variant: #c1c6d7;
   --color-tertiary-fixed-dim: #b9c7e4;
   --color-primary-fixed-dim: #adc7ff;
@@ -86,10 +86,17 @@
   /* Font Families */
   --font-sans: var(--font-dm-sans), sans-serif;
   --font-heading: var(--font-outfit), sans-serif;
+  --font-display: var(--font-rozha), Georgia, serif;
 
-  --font-h1: var(--font-heading);
-  --font-h2: var(--font-heading);
-  --font-h3: var(--font-heading);
+  /* Mithila palette, from the Bihar Year Book */
+  --color-ink: #1b1440;
+  --color-marigold: #f6b21b;
+  --color-cream: #fdf3dc;
+  --color-night: #130d2c;
+
+  --font-h1: var(--font-display);
+  --font-h2: var(--font-display);
+  --font-h3: var(--font-display);
   --font-body-md: var(--font-sans);
   --font-body-lg: var(--font-sans);
   --font-label-sm: var(--font-sans);
@@ -103,6 +110,13 @@
   h3,
   h4 {
     color: var(--color-on-surface);
+    /* The display font has one weight; never let the browser fake a bold one */
+    font-synthesis-weight: none;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
   }
 
   p {
@@ -110,6 +124,9 @@
   }
 }
 
+/* Write only the standard backdrop-filter here. When the -webkit- version is
+   written too, the CSS build drops the standard one and Chrome and Firefox
+   lose the blur. The build adds the prefix for Safari itself. */
 @layer utilities {
   .bridge-curve {
     border-bottom-left-radius: 50% 100%;
@@ -127,7 +144,6 @@
   .glass-panel {
     background: rgba(255, 255, 255, 0.6);
     backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.9);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
     border-radius: 1rem;
@@ -135,15 +151,109 @@
   }
 
   .dark .glass-panel {
-    background: rgba(15, 15, 15, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(36, 26, 77, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Glass that sits on top of painted scenes: clear enough to show colour,
+     solid enough to read small text on */
+  .glass-scene {
+    background: rgba(255, 255, 255, 0.74);
+    backdrop-filter: blur(14px) saturate(1.5);
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 14px 40px rgba(27, 20, 64, 0.18);
+    border-radius: 1.25rem;
+  }
+
+  .dark .glass-scene {
+    background: rgba(19, 13, 44, 0.74);
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .perch {
+    transform-origin: 40% 100%;
+    animation: perch 5s ease-in-out infinite;
+  }
+
+  .hang {
+    transform-origin: 50% 0;
+    animation: hang 4.5s ease-in-out infinite alternate;
+  }
+
+  .turn-slow {
+    animation: turn-slow 90s linear infinite;
+  }
+
+  .breeze {
+    transform-origin: 50% 0;
+    animation: breeze 6s ease-in-out infinite alternate;
+  }
+
+  .btn-marigold,
+  .btn-ink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    font-weight: 700;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-marigold {
+    background: var(--color-marigold);
+    color: var(--color-ink);
+  }
+
+  .btn-ink {
+    background: var(--color-ink);
+    color: #ffffff;
+  }
+
+  .dark .btn-ink {
+    background: var(--color-marigold);
+    color: var(--color-ink);
+  }
+
+  .btn-marigold:hover,
+  .btn-ink:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(27, 20, 64, 0.25);
+  }
+
+  .pattern-strip {
+    position: relative;
+    height: var(--strip, 34px);
+    overflow: hidden;
+  }
+
+  /* The pattern repeats every 1/21 of its 794x30 tile, so drifting by one
+     repeat loops without a seam */
+  .pattern-strip > div {
+    position: absolute;
+    inset: 0 -100px 0 0;
+    background-size: auto 100%;
+    animation: strip-drift 5s linear infinite;
+  }
+
+  .fish {
+    width: calc(var(--wheel) * 0.1862);
+    transform-origin: 45.1% 50.8%;
+    margin-left: calc(var(--wheel) * -0.084);
+    margin-top: calc(var(--wheel) * -0.0502);
+    animation: fish-swim 2.6s ease-in-out infinite;
+  }
+
+  @media (min-width: 40rem) {
+    .float-slow {
+      animation: float-slow 8s ease-in-out infinite;
+    }
   }
 
   .glass-btn {
     background: linear-gradient(135deg, rgba(0, 89, 187, 0.9) 0%, rgba(0, 104, 117, 0.9) 100%);
     backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.3);
     box-shadow: 0 4px 15px rgba(0, 89, 187, 0.2);
     color: #ffffff;
@@ -160,7 +270,6 @@
   .glass-btn-outline {
     background: rgba(255, 255, 255, 0.2);
     backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     border: 2px solid transparent;
     color: var(--color-primary);
     transition: all 0.3s ease;
@@ -204,6 +313,75 @@
 
   .hide-scrollbar::-webkit-scrollbar {
     display: none;
+  }
+}
+
+@keyframes perch {
+  0%, 82%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  87% {
+    transform: translateY(-10%) rotate(-5deg);
+  }
+  93% {
+    transform: translateY(0) rotate(4deg);
+  }
+}
+
+@keyframes breeze {
+  from {
+    transform: rotate(-0.7deg);
+  }
+  to {
+    transform: rotate(0.7deg);
+  }
+}
+
+@keyframes hang {
+  from {
+    transform: rotate(-1.4deg);
+  }
+  to {
+    transform: rotate(1.4deg);
+  }
+}
+
+@keyframes turn-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes strip-drift {
+  to {
+    transform: translateX(calc(var(--strip, 34px) * -794 / 30 / 21));
+  }
+}
+
+@keyframes fish-swim {
+  0%, 100% {
+    transform: rotate(-5deg) skewY(2deg);
+  }
+  50% {
+    transform: rotate(5deg) skewY(-2deg);
+  }
+}
+
+@keyframes float-slow {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perch,
+  .breeze,
+  .hang,
+  .turn-slow,
+  .pattern-strip > div,
+  .fish,
+  .float-slow {
+    animation: none;
   }
 }
 
