@@ -117,9 +117,9 @@ export default function AboutPage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500" />
 
                   {/* Text Content */}
-                  <div className="absolute bottom-0 left-0 w-full p-8 translate-y-8 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                  <div className="absolute bottom-0 left-0 w-full p-8 translate-y-8 [@media(hover:none)]:translate-y-0 group-hover:translate-y-0 transition-transform duration-500 ease-out">
                     <h3 className="font-h3 text-2xl font-bold text-white mb-1 tracking-tight">{member.name}</h3>
-                    <div className="h-0 group-hover:h-auto overflow-hidden transition-all duration-500 ease-in-out opacity-0 group-hover:opacity-100">
+                    <div className="h-0 [@media(hover:none)]:h-auto [@media(hover:none)]:opacity-100 group-hover:h-auto overflow-hidden transition-all duration-500 ease-in-out opacity-0 group-hover:opacity-100">
                       <p className="text-primary-fixed-dim font-medium uppercase tracking-widest text-xs mt-2">{member.role}</p>
                     </div>
                   </div>
@@ -154,27 +154,27 @@ export default function AboutPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <div>
-                  <p className="text-on-surface-variant dark:text-[#666666] text-xs uppercase tracking-widest mb-1">Legal Name</p>
+                  <p className="text-on-surface-variant dark:text-[#9a9a9a] text-xs uppercase tracking-widest mb-1">Legal Name</p>
                   <p className="text-sm text-on-surface dark:text-[#e0e0e0]">Bihar Rejuvenation and Innovation Network Foundation</p>
                 </div>
                 <div>
-                  <p className="text-on-surface-variant dark:text-[#666666] text-xs uppercase tracking-widest mb-1">Type</p>
+                  <p className="text-on-surface-variant dark:text-[#9a9a9a] text-xs uppercase tracking-widest mb-1">Type</p>
                   <p className="text-sm text-on-surface dark:text-[#e0e0e0]">Section 8 Company (Not-for-Profit)</p>
                 </div>
                 <div>
-                  <p className="text-on-surface-variant dark:text-[#666666] text-xs uppercase tracking-widest mb-1">Date of Incorporation</p>
+                  <p className="text-on-surface-variant dark:text-[#9a9a9a] text-xs uppercase tracking-widest mb-1">Date of Incorporation</p>
                   <p className="text-sm text-on-surface dark:text-[#e0e0e0]">17 June 2026</p>
                 </div>
                 <div>
-                  <p className="text-on-surface-variant dark:text-[#666666] text-xs uppercase tracking-widest mb-1">CIN</p>
+                  <p className="text-on-surface-variant dark:text-[#9a9a9a] text-xs uppercase tracking-widest mb-1">CIN</p>
                   <p className="text-sm tracking-wider text-on-surface dark:text-[#e0e0e0]">U88900BR2026NPL085681</p>
                 </div>
                 <div>
-                  <p className="text-on-surface-variant dark:text-[#666666] text-xs uppercase tracking-widest mb-1">PAN</p>
+                  <p className="text-on-surface-variant dark:text-[#9a9a9a] text-xs uppercase tracking-widest mb-1">PAN</p>
                   <p className="text-sm tracking-wider text-on-surface dark:text-[#e0e0e0]">AAOCB8428Q</p>
                 </div>
                 <div>
-                  <p className="text-on-surface-variant dark:text-[#666666] text-xs uppercase tracking-widest mb-1">Scope of Operations</p>
+                  <p className="text-on-surface-variant dark:text-[#9a9a9a] text-xs uppercase tracking-widest mb-1">Scope of Operations</p>
                   <p className="text-sm text-on-surface dark:text-[#e0e0e0]">Pan India</p>
                 </div>
               </div>

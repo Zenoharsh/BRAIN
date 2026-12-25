@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import { client } from '@/sanity/lib/client';
+import { formatDate } from '@/lib/date';
 import { PortableText } from '@portabletext/react';
 
 interface Props {
@@ -29,6 +30,8 @@ const ptComponents = {
   marks: {
     strong: ({ children }: any) => <strong className="font-bold text-on-surface">{children}</strong>,
     link: ({ children, value }: any) => {
+      // An editor can save a link without a URL; show it as plain text
+      if (!value?.href) return <>{children}</>;
       const rel = !value.href.startsWith('/') ? 'noreferrer noopener' : undefined;
       return (
         <a href={value.href} rel={rel} className="text-primary hover:underline decoration-2 underline-offset-2">
@@ -37,13 +40,6 @@ const ptComponents = {
       );
     },
   },
-};
-
-// Helper for displaying dates nicely
-const formatDate = (dateString: string) => {
-  if (!dateString) return '';
-  const date = new Date(dateString);
-  return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 };
 
 export default async function PublicationPage({ params }: Props) {

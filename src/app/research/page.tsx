@@ -1,7 +1,8 @@
 import React from 'react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
-import ResearchGrid from '@/components/ResearchGrid';
+import ResearchGrid, { type Publication } from '@/components/ResearchGrid';
+import { PHASE_PRODUCTION_BUILD } from 'next/constants';
 import { client } from '@/sanity/lib/client';
 
 export const revalidate = 60; // optionally revalidate every 60 seconds
@@ -19,7 +20,16 @@ export default async function ResearchPage() {
     tags
   }`;
   
-  const publications = await client.fetch(query);
+  let publications: Publication[] | null = null;
+  try {
+    publications = await client.fetch<Publication[]>(query);
+  } catch (error) {
+    // A Sanity outage must not fail the whole deploy; the page refills on the
+    // next revalidation. On the live site, rethrow so Next.js keeps serving the
+    // last good copy instead of caching an empty list.
+    if (process.env.NEXT_PHASE !== PHASE_PRODUCTION_BUILD) throw error;
+    console.error('Could not load publications from Sanity during build:', error);
+  }
 
   return (
     <div className="relative min-h-screen flex flex-col overflow-hidden">
@@ -41,7 +51,13 @@ export default async function ResearchPage() {
             </p>
           </div>
 
-          <ResearchGrid initialPublications={publications} />
+          {publications ? (
+            <ResearchGrid initialPublications={publications} />
+          ) : (
+            <p className="text-center py-20 text-on-surface-variant text-lg">
+              Publications are temporarily unavailable. Please check back in a few minutes.
+            </p>
+          )}
 
         </div>
       </main>

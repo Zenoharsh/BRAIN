@@ -17,11 +17,24 @@
   --color-on-surface-variant: #9ca3af;
   /* Force legible gray for descriptions */
   --color-surface: #171717;
+  --color-surface-dim: #232a31;
+  --color-surface-container: #1c2228;
   --background-gradient: linear-gradient(180deg, #090b0d 0%, #11151a 100%);
   /* High-fidelity ambient gradient transition */
+
+  /* Lighter brand colours for text only; backgrounds and borders keep the originals */
+  --text-color-primary: #adc7ff;
+  --text-color-secondary: #00daf3;
+  --text-color-tertiary: #b9c7e4;
+  --text-color-error: #ffb4ab;
 }
 
 @theme {
+  --text-color-primary: var(--color-primary);
+  --text-color-secondary: var(--color-secondary);
+  --text-color-tertiary: var(--color-tertiary);
+  --text-color-error: var(--color-error);
+
   --color-on-secondary: #ffffff;
   --color-on-secondary-fixed: #001f24;
   --color-error: #ba1a1a;

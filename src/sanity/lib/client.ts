@@ -7,4 +7,6 @@ export const client = createClient({
   apiVersion,
   useCdn,
   perspective: 'published',
+  timeout: 10_000,
+  maxRetries: 2,
 })
