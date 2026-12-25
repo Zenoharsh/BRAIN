@@ -2,17 +2,18 @@
 
 import { useRef } from 'react';
 import { motion, type MotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import MithilaIcon, { type IconName } from '@/components/mithila/MithilaIcon';
 import { CMS_DATA } from '@/lib/data';
 import styles from './grassroots.module.css';
 
 const PROGRAMMES = CMS_DATA.strategy.pillars[1].items.slice(0, 3);
 
-const STOPS = [
-  { title: 'State Intent', description: 'Policy documents, fund allocation, and administrative goals.', icon: 'account_balance', color: 'bg-[#1d6fa5]' },
-  { ...PROGRAMMES[0], icon: 'devices', color: 'bg-[#c2316a]' },
-  { ...PROGRAMMES[1], icon: 'gavel', color: 'bg-[#5a3492]' },
-  { ...PROGRAMMES[2], icon: 'health_and_safety', color: 'bg-[#1f7a4c]' },
-  { title: 'Citizen Experience', description: 'Empowered lives, accessible services, and informed communities.', icon: 'diversity_3', color: 'bg-[#c8202f]' },
+const STOPS: { title: string; description: string; icon: IconName }[] = [
+  { title: 'State Intent', description: 'Policy documents, fund allocation, and administrative goals.', icon: 'government' },
+  { ...PROGRAMMES[0], icon: 'digital' },
+  { ...PROGRAMMES[1], icon: 'law' },
+  { ...PROGRAMMES[2], icon: 'health' },
+  { title: 'Citizen Experience', description: 'Empowered lives, accessible services, and informed communities.', icon: 'citizens' },
 ];
 
 const HEIGHT = 400;
@@ -111,9 +112,7 @@ export default function LastMileBridge() {
               transition={{ delay: 0.08 * i, duration: 0.5 }}
               className="glass-scene p-5 last:sm:col-span-2 last:lg:col-span-1"
             >
-              <span className={`mb-4 flex h-12 w-12 items-center justify-center rounded-full border-2 border-ink text-white ${stop.color}`}>
-                <span className="material-symbols-outlined" aria-hidden="true">{stop.icon}</span>
-              </span>
+              <MithilaIcon name={stop.icon} className="mb-3 h-20 w-20" />
               <h3 className="mb-2 font-display text-[21px] leading-tight text-ink dark:text-cream">{stop.title}</h3>
               <p className="text-[15px] leading-relaxed text-ink/90 dark:text-cream/90">{stop.description}</p>
             </motion.li>

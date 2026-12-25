@@ -100,8 +100,8 @@ export default function BiharMap({ children }: { children: React.ReactNode }) {
                     onClick={() => pick(i)}
                     className="flex h-7 w-7 cursor-pointer items-center justify-center sm:h-9 sm:w-9"
                   >
-                    <span className={`relative flex items-center justify-center rounded-full border-2 border-ink ${i === HOME ? 'h-6 w-6 bg-marigold sm:h-8 sm:w-8' : 'h-3 w-3 bg-white sm:h-4 sm:w-4'} ${isSelected ? styles.pulse : ''}`}>
-                      {i === HOME && <span className="material-symbols-outlined relative text-ink !text-[14px] sm:!text-[19px]" aria-hidden="true">home</span>}
+                    <span className={`relative flex items-center justify-center rounded-full border-2 border-ink ${i === HOME ? 'h-7 w-7 bg-white sm:h-9 sm:w-9' : 'h-3 w-3 bg-white sm:h-4 sm:w-4'} ${isSelected ? styles.pulse : ''}`}>
+                      {i === HOME && <img src="/mithila/icons/hut.svg" alt="" className="relative h-4 w-4 sm:h-[22px] sm:w-[22px]" />}
                     </span>
                   </button>
                 </li>
