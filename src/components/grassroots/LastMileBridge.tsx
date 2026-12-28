@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import { motion, type MotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import PaintedWords from '@/components/PaintedWords';
 import Reveal from '@/components/Reveal';
-import MithilaIcon, { type IconName } from '@/components/mithila/MithilaIcon';
+import MithilaIcon, { ICON_GLOW, type IconName } from '@/components/mithila/MithilaIcon';
 import { CMS_DATA } from '@/lib/data';
 import styles from './grassroots.module.css';
 
@@ -110,6 +110,7 @@ export default function LastMileBridge() {
               as="li"
               key={stop.title}
               delay={0.1 * i}
+              glow={ICON_GLOW[stop.icon]}
               className="paint-card glass-scene p-5 last:sm:col-span-2 last:lg:col-span-1"
             >
               <MithilaIcon name={stop.icon} className="mb-3 h-20 w-20" />

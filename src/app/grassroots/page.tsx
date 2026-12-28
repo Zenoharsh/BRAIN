@@ -6,7 +6,7 @@ import Footer from '@/components/Footer';
 import BanyanScene from '@/components/grassroots/BanyanScene';
 import BiharMap from '@/components/grassroots/BiharMap';
 import LastMileBridge from '@/components/grassroots/LastMileBridge';
-import MithilaIcon from '@/components/mithila/MithilaIcon';
+import MithilaIcon, { ICON_GLOW } from '@/components/mithila/MithilaIcon';
 import PatternStrip from '@/components/mithila/PatternStrip';
 import PaintedWords from '@/components/PaintedWords';
 import Reveal from '@/components/Reveal';
@@ -46,7 +46,7 @@ export default function GrassrootsPage() {
             <Reveal as="h2" className="mb-10 text-[38px] leading-tight text-cream md:text-[54px]"><PaintedWords text="Empowering the Ecosystem" /></Reveal>
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-6">
-              <Reveal className="paint-card glass-scene p-7 md:col-span-6 md:p-9 lg:col-span-4">
+              <Reveal glow={ICON_GLOW.leadership} className="paint-card glass-scene p-7 md:col-span-6 md:p-9 lg:col-span-4">
                 <MithilaIcon name="leadership" className="h-24 w-24" />
                 <h3 className={`${heading} mt-5 mb-3 text-[30px]`}>Community Leadership Programs</h3>
                 <p className={`${body} mb-6 max-w-xl text-[17px]`}>
@@ -63,7 +63,7 @@ export default function GrassrootsPage() {
                 <a href={mailto('Community Leadership Programs')} className="btn-ink px-7 py-3">Ask about this programme</a>
               </Reveal>
 
-              <Reveal delay={0.14} className="paint-card glass-scene p-7 md:col-span-6 md:p-9 lg:col-span-2">
+              <Reveal delay={0.14} glow={ICON_GLOW.education} className="paint-card glass-scene p-7 md:col-span-6 md:p-9 lg:col-span-2">
                 <MithilaIcon name="education" className="h-24 w-24" />
                 <h3 className={`${heading} mt-5 mb-3 text-[26px]`}>Educational Support &amp; Learning</h3>
                 <p className={`${body} text-[16px]`}>
@@ -79,8 +79,9 @@ export default function GrassrootsPage() {
                   as="a"
                   key={item.title}
                   delay={0.14 * i}
+                  glow={ICON_GLOW[item.icon]}
                   href={mailto(item.subject)}
-                  className="paint-card glass-scene group flex items-center gap-5 p-6 transition-[translate] duration-300 hover:-translate-y-1.5 md:col-span-3"
+                  className="paint-card glass-scene glow-lift group flex items-center gap-5 p-6 transition-[translate,box-shadow] duration-300 hover:-translate-y-1.5 md:col-span-3"
                 >
                   <MithilaIcon name={item.icon} />
                   <span className="paint-line flex-grow">
