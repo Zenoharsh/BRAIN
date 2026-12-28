@@ -61,12 +61,17 @@ export default function MedallionGame({ onClose }: { onClose: () => void }) {
       dialog.showModal();
       firstCardRef.current?.focus();
     }
-    // Keep the page behind from scrolling
+    // Rest the page behind: no scrolling, painting or animation while playing.
+    // The padding stands in for the scrollbar, so the page keeps its width.
     const root = document.documentElement;
-    const before = root.style.overflow;
+    const scrollbar = window.innerWidth - root.clientWidth;
     root.style.overflow = 'hidden';
+    root.style.paddingRight = `${scrollbar}px`;
+    root.classList.add(styles.playing);
     return () => {
-      root.style.overflow = before;
+      root.style.overflow = '';
+      root.style.paddingRight = '';
+      root.classList.remove(styles.playing);
     };
   }, []);
 
