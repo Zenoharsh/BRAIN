@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Footer from '@/components/Footer';
 import Navigation from '@/components/Navigation';
+import PaintedWords from '@/components/PaintedWords';
 
 /** Full page for when something is missing or broken: a message on glass over a pond of fish. */
 export default function FishMessage({ title, children }: { title: string; children: ReactNode }) {
@@ -21,8 +22,8 @@ export default function FishMessage({ title, children }: { title: string; childr
             </div>
           ))}
         </div>
-        <div className="glass-scene mx-auto w-full max-w-xl px-7 py-12 text-center md:px-12">
-          <h1 className="mb-4 text-[clamp(32px,8vw,46px)] leading-tight text-ink text-balance dark:text-cream">{title}</h1>
+        <div className="paint-card glass-scene mx-auto w-full max-w-xl px-7 py-12 text-center md:px-12">
+          <h1 className="mb-4 text-[clamp(32px,8vw,46px)] leading-tight text-ink text-balance dark:text-cream"><PaintedWords text={title} /></h1>
           {children}
         </div>
       </main>

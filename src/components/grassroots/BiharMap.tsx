@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
 import { BIHAR_OUTLINE, DISTRICTS, HOME_DISTRICT } from './districts';
+import Reveal from '@/components/Reveal';
 import styles from './grassroots.module.css';
 
 const HOME = DISTRICTS.findIndex((d) => d.name === HOME_DISTRICT);
@@ -123,7 +124,8 @@ export default function BiharMap({ children }: { children: React.ReactNode }) {
             <img src="/mithila/wheel-socket.svg" alt="" className="absolute inset-0 scale-[1.8]" />
           </div>
         </div>
-        <div className="glass-scene relative flex min-h-[290px] flex-col p-7" aria-live={isTouring ? 'off' : 'polite'}>
+        {/* Only the card itself rises: its text changes with every district and has its own fade */}
+        <Reveal className="paint-rise glass-scene relative flex min-h-[290px] flex-col p-7" aria-live={isTouring ? 'off' : 'polite'}>
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={district.name}
@@ -162,7 +164,7 @@ export default function BiharMap({ children }: { children: React.ReactNode }) {
               </button>
             )}
           </div>
-        </div>
+        </Reveal>
       </div>
     </div>
   );

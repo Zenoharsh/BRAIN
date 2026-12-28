@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { PHASE_PRODUCTION_BUILD } from 'next/constants';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import PaintedWords from '@/components/PaintedWords';
 import SparrowVine from '@/components/mithila/SparrowVine';
 import ResearchGrid from '@/components/research/ResearchGrid';
 import { getPublications, type Publication } from '@/sanity/publications';
@@ -36,8 +37,8 @@ export default async function ResearchPage() {
       <main className="flex-grow">
         <header className="relative overflow-hidden bg-[#f7a8be] dark:bg-[#4a1d45]">
           <div className="relative z-10 mx-auto max-w-5xl px-6 pt-32 text-center">
-            <h1 className="mb-5 text-[clamp(38px,10vw,72px)] leading-[1.04] text-ink dark:text-cream">Research &amp; Publications</h1>
-            <p className="mx-auto max-w-3xl text-[18px] leading-relaxed text-ink dark:text-cream">
+            <h1 className="mb-5 text-[clamp(38px,10vw,72px)] leading-[1.04] text-ink dark:text-cream"><PaintedWords text="Research & Publications" /></h1>
+            <p className="paint-line mx-auto max-w-3xl text-[18px] leading-relaxed text-ink dark:text-cream">
               Explore our data-driven profiles, actionable policy notes, and in-depth studies aimed at bridging the gap between rigorous research and grassroots reality in Bihar.
             </p>
           </div>

@@ -172,6 +172,60 @@
     box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
   }
 
+  /* Entrances: words rise from behind a line, cards float up, then their icon
+     spins open like a flower. They play on load; inside a .paint wrapper (the
+     Reveal component) they wait until it scrolls into view. */
+  .paint-word {
+    display: inline-block;
+    overflow: clip;
+    /* Room for tall and hanging letters inside the clipped box */
+    padding: 0.2em 0.05em 0.25em;
+    margin: -0.2em -0.05em -0.25em;
+  }
+
+  .paint-word > span {
+    display: inline-block;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .paint-word > span {
+      animation: paint-word 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--delay, 0s) + var(--i, 0) * 0.08s) backwards;
+    }
+
+    .paint-line {
+      animation: paint-line 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--delay, 0s) + 0.35s + var(--i, 0) * 0.08s) backwards;
+    }
+
+    .paint-rise,
+    .paint-card {
+      animation: paint-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s) backwards;
+    }
+
+    .paint-card .paint-word > span {
+      animation-delay: calc(var(--delay, 0s) + 0.25s + var(--i, 0) * 0.08s);
+    }
+
+    .paint-card .mithila-icon {
+      animation: paint-bloom 0.9s cubic-bezier(0.34, 1.5, 0.64, 1) calc(var(--delay, 0s) + 0.3s) backwards;
+    }
+
+    .paint-card :is(h2, h3, p, ul) {
+      animation: paint-line 0.6s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--delay, 0s) + 0.45s) backwards;
+    }
+
+    .paint-card :is(p, ul) {
+      animation-delay: calc(var(--delay, 0s) + 0.55s);
+    }
+
+    /* Without scripts nothing would ever mark a wrapper as seen, so don't wait */
+    @media (scripting: enabled) {
+      .paint:not([data-seen]),
+      .paint:not([data-seen]) :is(.paint-word > span, .paint-line, .paint-rise, .paint-card, .mithila-icon, h2, h3, p, ul) {
+        animation-play-state: paused;
+      }
+    }
+  }
+
   .perch {
     transform-origin: 40% 100%;
     animation: perch 5s ease-in-out infinite;
@@ -313,6 +367,33 @@
 
   .hide-scrollbar::-webkit-scrollbar {
     display: none;
+  }
+}
+
+@keyframes paint-word {
+  from {
+    transform: translateY(130%);
+  }
+}
+
+@keyframes paint-line {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes paint-rise {
+  from {
+    opacity: 0;
+    transform: translateY(56px);
+  }
+}
+
+@keyframes paint-bloom {
+  from {
+    opacity: 0;
+    transform: rotate(-150deg) scale(0.2);
   }
 }
 

@@ -9,7 +9,7 @@ export default function GalleryWall() {
     <ul className="grid grid-cols-1 gap-x-8 gap-y-14 min-[480px]:grid-cols-2 lg:grid-cols-4">
       {CMS_DATA.about.coreCircle.map((person, i) => (
         <li key={person.name}>
-          <Reveal delay={i * 0.1}>
+          <Reveal delay={i * 0.14} className="paint-rise">
             <div className="hang mx-auto max-w-[340px]" style={{ animationDelay: `${-1.3 * i}s` }}>
               {/* String and nail */}
               <svg viewBox="0 0 200 60" className="mx-auto block w-1/2 overflow-visible" aria-hidden="true">

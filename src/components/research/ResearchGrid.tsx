@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import Reveal from '@/components/Reveal';
 import CategoryArt from './CategoryArt';
 import { formatDate } from '@/lib/date';
 import { CATEGORIES, type Category, type Publication } from '@/sanity/publications';
@@ -50,12 +51,7 @@ export default function ResearchGrid({ publications }: { publications: Publicati
       {shown.length > 0 ? (
         <ul className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
           {shown.map((item, i) => (
-            <motion.li
-              key={`${activeTab}-${item._id}`}
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: Math.min(i, 8) * 0.06 }}
-            >
+            <Reveal as="li" key={`${activeTab}-${item._id}`} delay={(i % 3) * 0.1} className="paint-card">
               <Link
                 href={`/research/${item.slug}`}
                 className="group relative flex h-full flex-col overflow-hidden rounded-3xl border-[2.5px] border-ink bg-[#fffaf0] transition-transform duration-300 hover:-translate-y-2 dark:border-cream/30 dark:bg-[#241a4d]"
@@ -78,11 +74,11 @@ export default function ResearchGrid({ publications }: { publications: Publicati
                   </div>
                 </div>
               </Link>
-            </motion.li>
+            </Reveal>
           ))}
         </ul>
       ) : (
-        <div className="mx-auto max-w-xl py-10 text-center">
+        <Reveal key={activeTab} className="paint-card mx-auto max-w-xl py-10 text-center">
           <img src="/mithila/garland/sparrow.svg" alt="" className="perch mx-auto mb-6 w-36" />
           <h2 className="mb-3 text-[30px] leading-tight text-ink dark:text-cream">
             {activeTab === 'All' ? 'Our first publications are on their way' : `No ${PLURALS[activeTab]} yet`}
@@ -91,7 +87,7 @@ export default function ResearchGrid({ publications }: { publications: Publicati
             In the meantime, read the Bihar Year Book 2026, our month-by-month record of the state.
           </p>
           <a href="/yearbook-2026" className="btn-ink px-8 py-3.5">Open the Year Book</a>
-        </div>
+        </Reveal>
       )}
     </>
   );
