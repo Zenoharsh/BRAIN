@@ -63,6 +63,19 @@
   inset: 0;
 }
 
+/* Content sits above the sun. Only the card itself takes taps, not the space
+   around it, and it starts low enough to leave the sun's face clear. */
+.content {
+  position: relative;
+  z-index: 10;
+  padding-top: 48px;
+  pointer-events: none;
+}
+
+.content > * > * {
+  pointer-events: auto;
+}
+
 /* Water, back to front */
 .water {
   position: absolute;
@@ -143,6 +156,7 @@
 /* Wide screens: the card sits in the middle with a stork on each side */
 @media (min-width: 80rem) {
   .scene { --water: 330px; }
+  .content { padding-top: 0; }
   .sun { top: 50px; right: 13%; width: 250px; height: 250px; }
   .storkLeft { left: 4%; width: 205px; }
   .storkRight { right: 1.5%; width: 236px; }

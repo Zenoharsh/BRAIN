@@ -8,7 +8,7 @@ import styles from './LotusLake.module.css';
 
 /**
  * The February lotus lake from the year book as a living backdrop. Children sit on top.
- * The sun is a button that opens a hidden game, so content that overlaps it must let taps through.
+ * The sun is a button that opens a hidden game and `content` lets taps through to it.
  */
 export default function LotusLake({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
@@ -26,7 +26,7 @@ export default function LotusLake({ children }: { children: ReactNode }) {
           <button type="button" aria-label="Play a hidden matching game" onClick={() => setPlaying(true)} className={styles.sunButton} />
         </motion.div>
         <LakeScenery />
-        {children}
+        <div className={styles.content}>{children}</div>
       </section>
       {playing && <MedallionGame onClose={() => setPlaying(false)} />}
     </>
