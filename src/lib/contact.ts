@@ -6,7 +6,7 @@ export const mailto = (subject: string) =>
 // Add a full profile URL to make that icon appear in the footer.
 export const SOCIAL_LINKS = {
   facebook: 'https://www.facebook.com/profile.php?id=61592906617460',
-  twitter: '',
+  x: 'https://x.com/brainfoundbihar',
   instagram: 'https://www.instagram.com/_brainfoundation/',
   linkedin: '',
 };
