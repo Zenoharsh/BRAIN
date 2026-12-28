@@ -23,7 +23,7 @@ const MEDALLIONS: { icon: IconName; label: string }[] = [
 ];
 
 const PAIRS = 6;
-const TURN_BACK_AFTER = 1300; // milliseconds a wrong pair stays face up
+const TURN_BACK_AFTER = 1000; // milliseconds a wrong pair stays face up
 
 function shuffle<T>(items: T[]): T[] {
   const result = [...items];
