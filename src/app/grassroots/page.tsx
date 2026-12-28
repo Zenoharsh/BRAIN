@@ -8,15 +8,9 @@ import BiharMap from '@/components/grassroots/BiharMap';
 import LastMileBridge from '@/components/grassroots/LastMileBridge';
 import MithilaIcon from '@/components/mithila/MithilaIcon';
 import PatternStrip from '@/components/mithila/PatternStrip';
-import { motion } from 'framer-motion';
+import PaintedWords from '@/components/PaintedWords';
+import Reveal from '@/components/Reveal';
 import { mailto } from '@/lib/contact';
-
-const rise = (delay = 0) => ({
-  initial: { opacity: 0, y: 30 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-60px' },
-  transition: { duration: 0.6, delay },
-});
 
 const heading = 'font-display leading-tight text-ink dark:text-cream';
 const body = 'leading-relaxed text-ink/90 dark:text-cream/90';
@@ -31,11 +25,11 @@ export default function GrassrootsPage() {
         {/* 1. Heading and map */}
         <section className="relative overflow-hidden bg-cream dark:bg-night">
           <BiharMap>
-            <p className="mb-4 text-[17px] font-bold text-[#17573a] dark:text-[#a8d45a]">Pillar 2</p>
+            <p className="paint-line mb-4 text-[17px] font-bold text-[#17573a] dark:text-[#a8d45a]">Pillar 2</p>
             <h1 className="mb-5 text-[clamp(32px,10.2vw,60px)] leading-[1.04] text-ink dark:text-cream">
-              Rural &amp; Social <span className="text-[#17573a] dark:text-[#a8d45a]">Transformation</span>
+              <PaintedWords text="Rural & Social" /> <span className="text-[#17573a] dark:text-[#a8d45a]"><PaintedWords text="Transformation" from={3} /></span>
             </h1>
-            <p className="max-w-xl text-[18px] leading-relaxed text-ink/90 dark:text-cream/90">
+            <p className="paint-line max-w-xl text-[18px] leading-relaxed text-ink/90 dark:text-cream/90">
               We bridge the critical gap between macro-level policies and on-the-ground reality. Discover how state intent translates into daily citizen experiences.
             </p>
           </BiharMap>
@@ -49,10 +43,10 @@ export default function GrassrootsPage() {
         {/* 3. Programmes under the banyan */}
         <BanyanScene>
           <div className="mx-auto max-w-7xl px-6 pt-20 pb-[250px] md:px-8 lg:pt-28 lg:pb-[290px]">
-            <h2 className="mb-10 text-[38px] leading-tight text-cream md:text-[54px]">Empowering the Ecosystem</h2>
+            <Reveal as="h2" className="mb-10 text-[38px] leading-tight text-cream md:text-[54px]"><PaintedWords text="Empowering the Ecosystem" /></Reveal>
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-6">
-              <motion.div {...rise()} className="glass-scene p-7 md:col-span-6 md:p-9 lg:col-span-4">
+              <Reveal className="paint-card glass-scene p-7 md:col-span-6 md:p-9 lg:col-span-4">
                 <MithilaIcon name="leadership" className="h-24 w-24" />
                 <h3 className={`${heading} mt-5 mb-3 text-[30px]`}>Community Leadership Programs</h3>
                 <p className={`${body} mb-6 max-w-xl text-[17px]`}>
@@ -67,34 +61,34 @@ export default function GrassrootsPage() {
                   ))}
                 </ul>
                 <a href={mailto('Community Leadership Programs')} className="btn-ink px-7 py-3">Ask about this programme</a>
-              </motion.div>
+              </Reveal>
 
-              <motion.div {...rise(0.1)} className="glass-scene p-7 md:col-span-6 md:p-9 lg:col-span-2">
+              <Reveal delay={0.14} className="paint-card glass-scene p-7 md:col-span-6 md:p-9 lg:col-span-2">
                 <MithilaIcon name="education" className="h-24 w-24" />
                 <h3 className={`${heading} mt-5 mb-3 text-[26px]`}>Educational Support &amp; Learning</h3>
                 <p className={`${body} text-[16px]`}>
                   Redesigning the learning ecosystem. We support &lsquo;Jan Shiksha&rsquo; night schools for working adults and provide critical learning materials to under-resourced public schools.
                 </p>
-              </motion.div>
+              </Reveal>
 
               {[
                 { title: 'Diaspora Connect', text: 'Engaging global Biharis to fund local initiatives.', icon: 'diaspora' as const, subject: 'Diaspora Connect' },
                 { title: 'Get Involved', text: 'Join our volunteering network.', icon: 'volunteering' as const, subject: 'Volunteering' },
               ].map((item, i) => (
-                <motion.a
+                <Reveal
+                  as="a"
                   key={item.title}
-                  {...rise(0.1 * i)}
-                  whileHover={{ y: -6 }}
+                  delay={0.14 * i}
                   href={mailto(item.subject)}
-                  className="glass-scene group flex items-center gap-5 p-6 md:col-span-3"
+                  className="paint-card glass-scene group flex items-center gap-5 p-6 transition-[translate] duration-300 hover:-translate-y-1.5 md:col-span-3"
                 >
                   <MithilaIcon name={item.icon} />
-                  <span className="flex-grow">
+                  <span className="paint-line flex-grow">
                     <span className={`${heading} mb-1 block text-[23px]`}>{item.title}</span>
                     <span className={`${body} block text-[16px]`}>{item.text}</span>
                   </span>
                   <span className="material-symbols-outlined text-ink transition-transform group-hover:translate-x-1 dark:text-cream" aria-hidden="true">arrow_forward</span>
-                </motion.a>
+                </Reveal>
               ))}
             </div>
           </div>

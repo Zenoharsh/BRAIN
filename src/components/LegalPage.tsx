@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Footer from '@/components/Footer';
 import Navigation from '@/components/Navigation';
+import PaintedWords from '@/components/PaintedWords';
 import PatternStrip from '@/components/mithila/PatternStrip';
 
 /** Quiet layout for long legal text. */
@@ -11,8 +12,8 @@ export default function LegalPage({ title, effectiveDate, children }: { title: s
       <main className="flex-grow">
         <header className="bg-cream pt-36 dark:bg-ink">
           <div className="mx-auto max-w-3xl px-6 pb-12">
-            <h1 className="mb-3 text-[clamp(38px,9vw,60px)] leading-[1.06] text-ink dark:text-cream">{title}</h1>
-            <p className="text-[17px] font-semibold text-ink/85 dark:text-cream/85">Effective Date: {effectiveDate}</p>
+            <h1 className="mb-3 text-[clamp(38px,9vw,60px)] leading-[1.06] text-ink dark:text-cream"><PaintedWords text={title} /></h1>
+            <p className="paint-line text-[17px] font-semibold text-ink/85 dark:text-cream/85">Effective Date: {effectiveDate}</p>
           </div>
           <PatternStrip />
         </header>

@@ -9,6 +9,8 @@ import FishWheel from '@/components/mithila/FishWheel';
 import LotusLake from '@/components/mithila/LotusLake';
 import MithilaIcon, { type IconName } from '@/components/mithila/MithilaIcon';
 import PatternStrip from '@/components/mithila/PatternStrip';
+import PaintedWords from '@/components/PaintedWords';
+import Reveal from '@/components/Reveal';
 import { motion, useMotionValue, useScroll, useTransform } from 'framer-motion';
 import Link from 'next/link';
 import { CMS_DATA } from '@/lib/data';
@@ -58,9 +60,9 @@ export default function HomePage() {
 
           <motion.div className="relative text-center px-6 md:px-8 max-w-5xl mx-auto" style={{ opacity: heroOpacity }}>
             <h1 className="font-display text-[42px] sm:text-[60px] md:text-[84px] leading-[1.08] text-white drop-shadow-lg mb-6 text-balance">
-              Bihar <span className="text-marigold">Rejuvenation</span> &<br className="hidden md:block" /> Innovation Network
+              <PaintedWords text="Bihar" /> <span className="text-marigold"><PaintedWords text="Rejuvenation" from={1} /></span> <PaintedWords text="&" from={2} /><br className="hidden md:block" /> <PaintedWords text="Innovation Network" from={3} />
             </h1>
-            <p className="text-[18px] md:text-[22px] font-medium text-white drop-shadow max-w-2xl mx-auto text-balance">
+            <p className="paint-line text-[18px] md:text-[22px] font-medium text-white drop-shadow max-w-2xl mx-auto text-balance">
               Building a knowledge-driven future for Bihar.
             </p>
           </motion.div>
@@ -80,20 +82,14 @@ export default function HomePage() {
 
           <div className="max-w-7xl mx-auto px-6 md:px-8 pt-20 md:pt-28 pb-24 md:pb-32">
             {/* z-30 keeps the text above the travelling button as they cross */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-10%" }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="relative z-30 pointer-events-none text-center mb-14"
-            >
+            <Reveal className="relative z-30 pointer-events-none text-center mb-14">
               <h2 className="font-display text-[36px] md:text-[54px] leading-[1.1] text-ink dark:text-cream mb-5 text-balance">
-                The Knowledge-to-Impact Flywheel
+                <PaintedWords text="The Knowledge-to-Impact Flywheel" />
               </h2>
-              <p className="text-[18px] text-ink/80 dark:text-cream/80 max-w-2xl mx-auto leading-relaxed">
+              <p className="paint-line text-[18px] text-ink/80 dark:text-cream/80 max-w-2xl mx-auto leading-relaxed">
                 Our ecosystem thrives on a continuous cycle of research, capacity building, and enterprise integration.
               </p>
-            </motion.div>
+            </Reveal>
 
             {/* Phone: wheel, then cards overlapping its lower edge. Wider: a card on each corner of the wheel. */}
             <div className="relative mx-auto max-w-[1000px] [--wheel:min(88vw,400px)] sm:[--wheel:500px] lg:[--wheel:680px] sm:h-[760px] lg:h-[720px]">
@@ -110,13 +106,9 @@ export default function HomePage() {
                       className={`float-slow pointer-events-auto w-full max-w-[340px] mx-auto sm:mx-0 sm:max-w-[230px] lg:max-w-[260px] ${index % 2 ? 'sm:justify-self-end' : ''}`}
                       style={{ animationDelay: `${-2 * index}s` }}
                     >
-                      <motion.div
-                        initial={{ opacity: 0, y: 24 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, margin: "-10%" }}
-                        transition={{ duration: 0.6, delay: 0.1 * index }}
-                        whileHover={{ y: -8, scale: 1.03, transition: { type: "spring", stiffness: 400, damping: 20 } }}
-                        className="glass-scene h-full"
+                      <Reveal
+                        delay={0.14 * index}
+                        className="paint-card glass-scene h-full transition-[translate,scale] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-2 hover:scale-[1.03]"
                       >
                         <Link href={href} className="flex h-full flex-col p-6">
                           <MithilaIcon name={icon} className="mb-3 h-[76px] w-[76px]" />
@@ -127,7 +119,7 @@ export default function HomePage() {
                             <span className="font-semibold">{pillar.items[0]?.title}:</span> {pillar.items[0]?.description}
                           </p>
                         </Link>
-                      </motion.div>
+                      </Reveal>
                     </div>
                   );
                 })}
@@ -145,15 +137,9 @@ export default function HomePage() {
         {/* 4. Closing scene */}
         <LotusLake>
           <div className="relative z-10 mx-auto max-w-[720px] px-6 pt-28 pb-[340px] xl:flex xl:min-h-[820px] xl:items-center xl:px-0 xl:py-24">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.7, ease: "easeOut" }}
-              className="glass-scene px-7 py-12 text-center md:px-14 md:py-16"
-            >
+            <Reveal className="paint-card glass-scene px-7 py-12 text-center md:px-14 md:py-16">
               <h2 className="font-display text-[36px] md:text-[48px] leading-[1.1] text-ink dark:text-cream mb-6 text-balance">
-                Connecting the Dots for Bihar
+                <PaintedWords text="Connecting the Dots for Bihar" />
               </h2>
               <p className="text-[18px] leading-relaxed text-ink/90 dark:text-cream/90 mb-10">
                 The BRAIN Foundation serves as the ultimate connective platform. We bring together academic rigor, pragmatic policymaking, and dynamic grassroots communities to co-create sustainable, inclusive growth across the state.
@@ -161,7 +147,7 @@ export default function HomePage() {
               <Link href="/about" className="btn-ink px-9 py-4">
                 Read Our Story
               </Link>
-            </motion.div>
+            </Reveal>
           </div>
         </LotusLake>
 

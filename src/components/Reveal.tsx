@@ -1,19 +1,33 @@
 "use client";
 
-import type { ReactNode } from 'react';
-import { motion } from 'framer-motion';
+import { useRef, type CSSProperties, type ElementType, type HTMLAttributes } from 'react';
+import { useInView } from 'framer-motion';
 
-/** Fades its children up into place the first time they scroll into view. */
-export default function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
+interface RevealProps extends HTMLAttributes<HTMLElement> {
+  /** Element to render. Defaults to a div. */
+  as?: ElementType;
+  /** Seconds to wait once in view, for staggering neighbours. */
+  delay?: number;
+  /** For `as="a"`. */
+  href?: string;
+}
+
+/**
+ * Holds the "painted in" entrances (the paint-* classes in globals.css) on
+ * itself and everything inside it until it first scrolls into view. Content at
+ * the top of a page doesn't need this: there the classes play on load.
+ */
+export default function Reveal({ as: Tag = 'div', delay = 0, className = '', style, ...rest }: RevealProps) {
+  const ref = useRef<HTMLElement>(null);
+  const seen = useInView(ref, { once: true, margin: '0px 0px -8% 0px' });
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.6, delay, ease: 'easeOut' }}
-      className={className}
-    >
-      {children}
-    </motion.div>
+    <Tag
+      ref={ref}
+      data-seen={seen || undefined}
+      className={`paint ${className}`}
+      style={{ '--delay': `${delay}s`, ...style } as CSSProperties}
+      {...rest}
+    />
   );
 }

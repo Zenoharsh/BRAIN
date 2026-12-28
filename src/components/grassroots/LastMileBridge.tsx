@@ -2,6 +2,8 @@
 
 import { useRef } from 'react';
 import { motion, type MotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import PaintedWords from '@/components/PaintedWords';
+import Reveal from '@/components/Reveal';
 import MithilaIcon, { type IconName } from '@/components/mithila/MithilaIcon';
 import { CMS_DATA } from '@/lib/data';
 import styles from './grassroots.module.css';
@@ -101,21 +103,19 @@ export default function LastMileBridge() {
       </svg>
 
       <div className="relative mx-auto max-w-7xl px-6 pt-20 md:px-8 lg:pt-28">
-        <h2 id="bridge-heading" className="mb-12 text-center text-[38px] leading-tight text-ink dark:text-cream md:text-[54px]">The Last-Mile Bridge</h2>
+        <Reveal as="h2" id="bridge-heading" className="mb-12 text-center text-[38px] leading-tight text-ink dark:text-cream md:text-[54px]"><PaintedWords text="The Last-Mile Bridge" /></Reveal>
         <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {STOPS.map((stop, i) => (
-            <motion.li
+            <Reveal
+              as="li"
               key={stop.title}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ delay: 0.08 * i, duration: 0.5 }}
-              className="glass-scene p-5 last:sm:col-span-2 last:lg:col-span-1"
+              delay={0.1 * i}
+              className="paint-card glass-scene p-5 last:sm:col-span-2 last:lg:col-span-1"
             >
               <MithilaIcon name={stop.icon} className="mb-3 h-20 w-20" />
               <h3 className="mb-2 font-display text-[21px] leading-tight text-ink dark:text-cream">{stop.title}</h3>
               <p className="text-[15px] leading-relaxed text-ink/90 dark:text-cream/90">{stop.description}</p>
-            </motion.li>
+            </Reveal>
           ))}
         </ol>
       </div>

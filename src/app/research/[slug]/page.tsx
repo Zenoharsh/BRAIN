@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { PortableText, type PortableTextComponents } from '@portabletext/react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import PaintedWords from '@/components/PaintedWords';
 import PatternStrip from '@/components/mithila/PatternStrip';
 import { formatDate } from '@/lib/date';
 import { coverUrl, getPublication, type PublicationWithContent } from '@/sanity/publications';
@@ -91,13 +92,13 @@ export default async function PublicationPage({ params }: Props) {
               <span className="material-symbols-outlined !text-[20px]" aria-hidden="true">arrow_back</span>
               All publications
             </Link>
-            <p className="mb-5 w-fit rounded-full bg-ink px-4 py-1.5 text-[14px] font-bold text-white dark:bg-marigold dark:text-ink">{post.category}</p>
-            <h1 className="mb-6 text-[clamp(34px,8vw,58px)] leading-[1.08] text-ink text-balance dark:text-cream">{post.title}</h1>
-            {post.excerpt && <p className="mb-8 text-[20px] leading-relaxed text-ink/90 dark:text-cream/90">{post.excerpt}</p>}
-            <p className="text-[16px] font-semibold text-ink dark:text-cream">
+            <p className="paint-line mb-5 w-fit rounded-full bg-ink px-4 py-1.5 text-[14px] font-bold text-white dark:bg-marigold dark:text-ink">{post.category}</p>
+            <h1 className="mb-6 text-[clamp(34px,8vw,58px)] leading-[1.08] text-ink text-balance dark:text-cream"><PaintedWords text={post.title} /></h1>
+            {post.excerpt && <p className="paint-line mb-8 text-[20px] leading-relaxed text-ink/90 dark:text-cream/90">{post.excerpt}</p>}
+            <p className="paint-line text-[16px] font-semibold text-ink dark:text-cream">
               {post.author || 'BRAIN Team'}, {formatDate(post.publishedAt)}
             </p>
-            <p className="mt-1 text-[16px] text-ink/85 dark:text-cream/85">{readingMinutes(post.content)} min read</p>
+            <p className="paint-line mt-1 text-[16px] text-ink/85 dark:text-cream/85">{readingMinutes(post.content)} min read</p>
           </div>
           <PatternStrip />
         </header>

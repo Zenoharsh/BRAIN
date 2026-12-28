@@ -2,6 +2,8 @@
 
 import { useRef, useState } from 'react';
 import { useAnimationFrame, useInView, useReducedMotion } from 'framer-motion';
+import PaintedWords from '@/components/PaintedWords';
+import Reveal from '@/components/Reveal';
 
 const BOOK = '/yearbook-2026';
 const LIGHT = 'text-white';
@@ -52,17 +54,17 @@ export default function YearBookFeature() {
 
   return (
     <section aria-labelledby="yearbook-heading" className="relative overflow-hidden bg-marigold text-ink dark:bg-[#241a4d] dark:text-cream">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 pt-20 pb-10 md:flex-row md:items-end md:justify-between md:px-8 md:pt-24">
+      <Reveal className="mx-auto flex max-w-7xl flex-col gap-8 px-6 pt-20 pb-10 md:flex-row md:items-end md:justify-between md:px-8 md:pt-24">
         <div>
-          <p lang="hi" className="mb-2 text-[22px] font-semibold text-inherit">बिहार वार्षिकी</p>
+          <p lang="hi" className="paint-line mb-2 text-[22px] font-semibold text-inherit">बिहार वार्षिकी</p>
           <h2 id="yearbook-heading" className="font-display text-[44px] leading-[1.02] text-inherit lg:text-[68px]">
-            Bihar Year Book 2026
+            <PaintedWords text="Bihar Year Book 2026" />
           </h2>
-          <p className="mt-5 max-w-xl text-[18px] leading-relaxed text-inherit text-balance">
+          <p className="paint-line mt-5 max-w-xl text-[18px] leading-relaxed text-inherit text-balance">
             Twelve months of craft, rivers, records and new beginnings, each opening with a drawing in the spirit of Mithila line art.
           </p>
         </div>
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="paint-line flex shrink-0 items-center gap-3">
           <a href={BOOK} className="btn-ink px-8 py-4">
             Open the Year Book
           </a>
@@ -77,38 +79,40 @@ export default function YearBookFeature() {
             </button>
           )}
         </div>
-      </div>
+      </Reveal>
 
-      <div
-        ref={scroller}
-        className="hide-scrollbar flex overflow-x-auto pt-3 pb-20 md:pb-24"
-        onPointerEnter={(e) => { if (e.pointerType === 'mouse') held.current = true; }}
-        onPointerLeave={() => { held.current = false; }}
-        onFocus={() => { held.current = true; }}
-        onBlur={() => { held.current = false; }}
-      >
-        {[false, true].map((copy) => (
-          <ul key={String(copy)} aria-hidden={copy || undefined} className="flex shrink-0">
-            {MONTHS.map((month) => (
-              <li key={month.slug} className="shrink-0 pl-5">
-                <a
-                  href={`${BOOK}/${month.slug}`}
-                  tabIndex={copy ? -1 : undefined}
-                  style={{ backgroundColor: month.bg }}
-                  className={`flex h-[320px] w-[290px] flex-col overflow-hidden rounded-2xl border-[2.5px] border-ink transition-transform duration-300 hover:-translate-y-2 md:w-[340px] ${month.text}`}
-                >
-                  <span className="flex items-baseline justify-between px-5 pt-4">
-                    <span className="font-display text-[32px] leading-none">{month.name}</span>
-                    <span lang="hi" className="text-[17px] font-semibold">{month.hindi}</span>
-                  </span>
-                  <span className="px-5 pt-2 text-[15px] font-medium leading-snug">{month.theme}</span>
-                  <img src={`${BOOK}/img/${month.slug}-1.svg`} alt="" loading="lazy" draggable={false} className="mt-auto w-full" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        ))}
-      </div>
+      <Reveal className="paint-rise">
+        <div
+          ref={scroller}
+          className="hide-scrollbar flex overflow-x-auto pt-3 pb-20 md:pb-24"
+          onPointerEnter={(e) => { if (e.pointerType === 'mouse') held.current = true; }}
+          onPointerLeave={() => { held.current = false; }}
+          onFocus={() => { held.current = true; }}
+          onBlur={() => { held.current = false; }}
+        >
+          {[false, true].map((copy) => (
+            <ul key={String(copy)} aria-hidden={copy || undefined} className="flex shrink-0">
+              {MONTHS.map((month) => (
+                <li key={month.slug} className="shrink-0 pl-5">
+                  <a
+                    href={`${BOOK}/${month.slug}`}
+                    tabIndex={copy ? -1 : undefined}
+                    style={{ backgroundColor: month.bg }}
+                    className={`flex h-[320px] w-[290px] flex-col overflow-hidden rounded-2xl border-[2.5px] border-ink transition-transform duration-300 hover:-translate-y-2 md:w-[340px] ${month.text}`}
+                  >
+                    <span className="flex items-baseline justify-between px-5 pt-4">
+                      <span className="font-display text-[32px] leading-none">{month.name}</span>
+                      <span lang="hi" className="text-[17px] font-semibold">{month.hindi}</span>
+                    </span>
+                    <span className="px-5 pt-2 text-[15px] font-medium leading-snug">{month.theme}</span>
+                    <img src={`${BOOK}/img/${month.slug}-1.svg`} alt="" loading="lazy" draggable={false} className="mt-auto w-full" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </Reveal>
     </section>
   );
 }

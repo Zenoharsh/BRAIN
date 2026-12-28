@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import Reveal from '@/components/Reveal';
 import PatternStrip from '@/components/mithila/PatternStrip';
 import { CONTACT_EMAIL, SOCIAL_LINKS, mailto } from '@/lib/contact';
 
@@ -32,9 +33,9 @@ export default function Footer() {
       />
 
       <div className="relative mx-auto max-w-7xl px-8 pt-16 pb-10">
-        <div className="mb-14 grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12">
+        <Reveal className="mb-14 grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12">
 
-          <div className="lg:col-span-4">
+          <div className="paint-line lg:col-span-4">
             <div className="mb-5 flex items-center gap-3">
               <img src="/logo-light.png" alt="" className="h-14 w-auto" />
               <p className="font-display text-[28px] leading-none text-cream">BRAIN Foundation</p>
@@ -46,7 +47,7 @@ export default function Footer() {
           </div>
 
           <nav aria-label="Footer" className="contents">
-            <div className="lg:col-span-2">
+            <div className="paint-line lg:col-span-2" style={{ '--i': 1 } as React.CSSProperties}>
               <ColumnTitle>Explore</ColumnTitle>
               <div className="flex flex-col gap-3.5">
                 <Link href="/" className={linkStyle}>Home</Link>
@@ -57,7 +58,7 @@ export default function Footer() {
               </div>
             </div>
 
-            <div className="lg:col-span-2">
+            <div className="paint-line lg:col-span-2" style={{ '--i': 2 } as React.CSSProperties}>
               <ColumnTitle>Initiatives</ColumnTitle>
               <div className="flex flex-col gap-3.5">
                 <Link href="/bihar-mart" className={linkStyle}>Bihar Mart</Link>
@@ -66,7 +67,7 @@ export default function Footer() {
             </div>
           </nav>
 
-          <div className="lg:col-span-4">
+          <div className="paint-line lg:col-span-4" style={{ '--i': 3 } as React.CSSProperties}>
             <ColumnTitle>Registered Office</ColumnTitle>
             <address className="not-italic text-[15px] leading-relaxed text-cream/85">
               <span className="mb-1 block font-semibold text-cream">Bihar Rejuvenation and Innovation Network (BRAIN) Foundation</span>
@@ -96,7 +97,7 @@ export default function Footer() {
               </ul>
             )}
           </div>
-        </div>
+        </Reveal>
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-cream/20 pt-7 text-[13px] md:flex-row">
           <p className="text-cream/85">© {new Date().getFullYear()} BRAIN Foundation. All rights reserved.</p>
