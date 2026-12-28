@@ -144,13 +144,13 @@ export default function HomePage() {
 
         {/* 4. Closing scene */}
         <LotusLake>
-          <div className="relative z-10 mx-auto max-w-[720px] px-6 pt-28 pb-[340px] xl:flex xl:min-h-[820px] xl:items-center xl:px-0 xl:py-24">
+          <div className="pointer-events-none relative z-10 mx-auto max-w-[720px] px-6 pt-40 pb-[340px] xl:flex xl:min-h-[820px] xl:items-center xl:px-0 xl:py-24">
             <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.7, ease: "easeOut" }}
-              className="glass-scene px-7 py-12 text-center md:px-14 md:py-16"
+              className="glass-scene pointer-events-auto px-7 py-12 text-center md:px-14 md:py-16"
             >
               <h2 className="font-display text-[36px] md:text-[48px] leading-[1.1] text-ink dark:text-cream mb-6 text-balance">
                 Connecting the Dots for Bihar
