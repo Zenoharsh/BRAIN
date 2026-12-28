@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Reveal from '@/components/Reveal';
-import CategoryArt from './CategoryArt';
+import CategoryArt, { categoryColour } from './CategoryArt';
+import { artGlow } from '@/lib/glow';
 import { formatDate } from '@/lib/date';
 import { CATEGORIES, type Category, type Publication } from '@/sanity/publications';
 
@@ -51,10 +52,10 @@ export default function ResearchGrid({ publications }: { publications: Publicati
       {shown.length > 0 ? (
         <ul className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
           {shown.map((item, i) => (
-            <Reveal as="li" key={`${activeTab}-${item._id}`} delay={(i % 3) * 0.1} className="paint-card">
+            <Reveal as="li" key={`${activeTab}-${item._id}`} delay={(i % 3) * 0.1} glow={artGlow(categoryColour(item.category))} className="paint-card">
               <Link
                 href={`/research/${item.slug}`}
-                className="group relative flex h-full flex-col overflow-hidden rounded-3xl border-[2.5px] border-ink bg-[#fffaf0] transition-transform duration-300 hover:-translate-y-2 dark:border-cream/30 dark:bg-[#241a4d]"
+                className="glow glow-lift group relative flex h-full flex-col overflow-hidden rounded-3xl border-[2.5px] border-ink bg-[#fffaf0] transition-[translate,box-shadow] duration-300 hover:-translate-y-2 dark:border-cream/30 dark:bg-[#241a4d]"
               >
                 <CategoryArt category={item.category} cover={item.cover} />
                 {/* Spacer: the glass panel starts partway down the art */}

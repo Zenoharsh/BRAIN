@@ -7,6 +7,8 @@ const STYLES: Record<Category, { bg: string; motif: string; motifClass: string }
   Newsletter: { bg: '#f9c22e', motif: '/mithila/garland/sparrow.svg', motifClass: 'left-[24%] top-[10%] w-[52%] group-hover:-translate-y-2' },
 };
 
+export const categoryColour = (category: Category) => (STYLES[category] ?? STYLES.Article).bg;
+
 /** The top of a publication card: its cover photo, or a drawing for its category. */
 export default function CategoryArt({ category, cover }: { category: Category; cover?: Cover | null }) {
   const style = STYLES[category] ?? STYLES.Article;

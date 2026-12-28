@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef, useState } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 import { useAnimationFrame, useInView, useReducedMotion } from 'framer-motion';
 import PaintedWords from '@/components/PaintedWords';
 import Reveal from '@/components/Reveal';
+import { artGlow } from '@/lib/glow';
 
 const BOOK = '/yearbook-2026';
 const LIGHT = 'text-white';
@@ -97,8 +98,8 @@ export default function YearBookFeature() {
                   <a
                     href={`${BOOK}/${month.slug}`}
                     tabIndex={copy ? -1 : undefined}
-                    style={{ backgroundColor: month.bg }}
-                    className={`flex h-[320px] w-[290px] flex-col overflow-hidden rounded-2xl border-[2.5px] border-ink transition-transform duration-300 hover:-translate-y-2 md:w-[340px] ${month.text}`}
+                    style={{ backgroundColor: month.bg, '--glow': artGlow(month.bg) } as CSSProperties}
+                    className={`glow glow-lift flex h-[320px] w-[290px] flex-col overflow-hidden rounded-2xl border-[2.5px] border-ink transition-[translate,box-shadow] duration-300 hover:-translate-y-2 md:w-[340px] ${month.text}`}
                   >
                     <span className="flex items-baseline justify-between px-5 pt-4">
                       <span className="font-display text-[32px] leading-none">{month.name}</span>

@@ -7,7 +7,7 @@ import JourneyButton from '@/components/home/JourneyButton';
 import YearBookFeature from '@/components/home/YearBookFeature';
 import FishWheel from '@/components/mithila/FishWheel';
 import LotusLake from '@/components/mithila/LotusLake';
-import MithilaIcon, { type IconName } from '@/components/mithila/MithilaIcon';
+import MithilaIcon, { ICON_GLOW, type IconName } from '@/components/mithila/MithilaIcon';
 import PatternStrip from '@/components/mithila/PatternStrip';
 import PaintedWords from '@/components/PaintedWords';
 import Reveal from '@/components/Reveal';
@@ -108,7 +108,8 @@ export default function HomePage() {
                     >
                       <Reveal
                         delay={0.14 * index}
-                        className="paint-card glass-scene h-full transition-[translate,scale] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-2 hover:scale-[1.03]"
+                        glow={ICON_GLOW[icon]}
+                        className="paint-card glass-scene glow-lift h-full transition-[translate,scale,box-shadow] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-2 hover:scale-[1.03]"
                       >
                         <Link href={href} className="flex h-full flex-col p-6">
                           <MithilaIcon name={icon} className="mb-3 h-[76px] w-[76px]" />
