@@ -1,4 +1,16 @@
+/* On <html> while the game is open. The page behind is fully covered, but its
+   animations would still cost every frame, most of all on large screens. */
+.playing body {
+  visibility: hidden;
+}
+
+.playing body :not(.dialog, .dialog *),
+.playing body :not(.dialog, .dialog *)::before {
+  animation-play-state: paused !important;
+}
+
 .dialog {
+  visibility: visible;
   width: 100vw;
   max-width: none;
   height: 100dvh;
@@ -25,9 +37,15 @@
   padding: 16px;
 }
 
-/* No live blur here, unlike other glass cards: the lake behind never stops
-   moving, so the browser would redo the blur on every frame and the game
-   would stutter. A more solid glass keeps the text readable instead. */
+/* The game's lake holds still, so the cards are the only thing to redraw */
+.scene > [aria-hidden]:not(.petals) *,
+.scene > [aria-hidden]:not(.petals) *::before {
+  animation-play-state: paused !important;
+}
+
+/* No live blur here, unlike other glass cards: it is redone on every frame
+   that something moves, and the game would stutter. A more solid glass keeps
+   the text readable instead. */
 .scene .panel {
   background: rgba(240, 249, 252, 0.9);
   backdrop-filter: none;
@@ -72,8 +90,11 @@
   cursor: default;
 }
 
+/* Every state lists the same two steps, so changing from one to another midway,
+   such as turning a card while the mouse lifts it, stays a clean turn */
 .turner {
   position: relative;
+  transform: translateY(0) rotateY(0deg);
   display: block;
   height: 100%;
   transform-style: preserve-3d;
@@ -81,7 +102,7 @@
 }
 
 .faceUp .turner {
-  transform: rotateY(180deg);
+  transform: translateY(0) rotateY(180deg);
 }
 
 .side {
@@ -167,12 +188,12 @@
 }
 
 @media (hover: hover) {
-  .card:not(.faceUp):hover .turner { transform: translateY(-4px); }
+  .card:not(.faceUp):hover .turner { transform: translateY(-4px) rotateY(0deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .turner,
   .front { transition: none; }
-  .card:not(.faceUp):hover .turner { transform: none; }
+  .card:not(.faceUp):hover .turner { transform: translateY(0) rotateY(0deg); }
   .petals { display: none; }
 }
